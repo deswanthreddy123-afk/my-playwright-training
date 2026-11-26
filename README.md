@@ -161,6 +161,34 @@ as Completed are not touched, and adding a risk moves the section to In
 Progress. This feature and Section Objectives and KPIs share
 `drilling-engineering-section.page.ts` for the tab and panel handling.
 
+`Engineering & Modeling/Drilling Engineering/Lessons-Learned-from-Offsets.feature`
+and `Best-Practice-Considered.feature` open the same `6.250 (in) Section` tab
+and run the nine 3D Plot file-management scenarios in their own section (each
+has a single image/PDF uploader). Actions are scoped to the selected tab's
+panel and use `testdata/Testing.jpg`; "Upload to Schematic" is the ordinary
+upload, as in the other features. The Copy to Sections / Copy to Domains
+buttons and Mark as Completed are not touched. Their pages share
+`drilling-engineering-file-panel.page.ts`, and the tab and panel scoping lives
+in `hole-section.ts`, which the other Drilling Engineering pages use too.
+
+`Engineering & Modeling/Drilling Engineering/BHA.feature` opens the same
+`6.250 (in) Section` tab and expands the BHA panel, which holds three uploaders:
+BHA Tally, Steering Requirements and BHA Modeling. Each uploader is a Gherkin
+`Rule:` heading followed by its own nine scenarios, the 3D Plot file scenarios
+(27 tests), so reports group them by uploader. File
+actions are scoped to the named uploader inside the BHA panel, so the three
+never touch each other's files, and they use `testdata/Testing.jpg`. "Upload to
+Schematic" is the ordinary upload. The Import / Editor toggles and Mark as
+Completed are not touched.
+
+`Engineering & Modeling/Drilling Engineering/Bit-Hole-Opener-Details.feature`
+does the same for the Bit & Hole Opener Details panel, which holds four
+uploaders: Bit Details, Offset Bit Run, Sparta Summary and Reamer Design (36
+tests; the fourth uploader is Reamer Design, not a second Sparta Summary). Like
+BHA, each uploader is a `Rule:` heading with its own nine scenarios. BHA
+and this panel share `multi-uploader-sections.page.ts`, which scopes each
+action to one named uploader.
+
 `Offset Well Analysis/Offset-Well-Run-Details.feature` opens the same section
 path, expands Offset Well Run Details, and selects `# 863`, `#1`, `#119`, `#867`
 and `10150-11400 RA SUA; LL&E #1` in the Well Name dropdown (exact option names;

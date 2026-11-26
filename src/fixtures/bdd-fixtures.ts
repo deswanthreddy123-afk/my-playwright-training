@@ -17,6 +17,10 @@ import { DdrSummaryPage } from '../pages/Offset Well Analysis/ddr-summary.page';
 import { NoDrillingSurprisesPage } from '../pages/Offset Well Analysis/no-drilling-surprises.page';
 import { SectionObjectivesAndKpisPage } from '../pages/Engineering & Modeling/Drilling Engineering/section-objectives-and-kpis.page';
 import { RiskManagementPrognosisPage } from '../pages/Engineering & Modeling/Drilling Engineering/risk-management-prognosis.page';
+import { LessonsLearnedFromOffsetsPage } from '../pages/Engineering & Modeling/Drilling Engineering/lessons-learned-from-offsets.page';
+import { BestPracticeConsideredPage } from '../pages/Engineering & Modeling/Drilling Engineering/best-practice-considered.page';
+import { BhaPage } from '../pages/Engineering & Modeling/Drilling Engineering/bha.page';
+import { BitHoleOpenerDetailsPage } from '../pages/Engineering & Modeling/Drilling Engineering/bit-hole-opener-details.page';
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -39,6 +43,10 @@ type Fixtures = {
   noDrillingSurprisesPage: NoDrillingSurprisesPage;
   sectionObjectivesAndKpisPage: SectionObjectivesAndKpisPage;
   riskManagementPrognosisPage: RiskManagementPrognosisPage;
+  lessonsLearnedPage: LessonsLearnedFromOffsetsPage;
+  bestPracticePage: BestPracticeConsideredPage;
+  bhaPage: BhaPage;
+  bitHoleOpenerPage: BitHoleOpenerDetailsPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -102,6 +110,18 @@ export const test = base.extend<Fixtures>({
   },
   riskManagementPrognosisPage: async ({ page }, use) => {
     await use(new RiskManagementPrognosisPage(page));
+  },
+  lessonsLearnedPage: async ({ page }, use) => {
+    await use(new LessonsLearnedFromOffsetsPage(page));
+  },
+  bestPracticePage: async ({ page }, use) => {
+    await use(new BestPracticeConsideredPage(page));
+  },
+  bhaPage: async ({ page }, use) => {
+    await use(new BhaPage(page));
+  },
+  bitHoleOpenerPage: async ({ page }, use) => {
+    await use(new BitHoleOpenerDetailsPage(page));
   },
 });
 
