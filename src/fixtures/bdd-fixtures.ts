@@ -21,6 +21,22 @@ import { LessonsLearnedFromOffsetsPage } from '../pages/Engineering & Modeling/D
 import { BestPracticeConsideredPage } from '../pages/Engineering & Modeling/Drilling Engineering/best-practice-considered.page';
 import { BhaPage } from '../pages/Engineering & Modeling/Drilling Engineering/bha.page';
 import { BitHoleOpenerDetailsPage } from '../pages/Engineering & Modeling/Drilling Engineering/bit-hole-opener-details.page';
+import { OptimumOperatingWindowPage } from '../pages/Engineering & Modeling/Drilling Engineering/optimum-operating-window.page';
+import { WhipstockOverviewPage } from '../pages/Engineering & Modeling/Drilling Engineering/whipstock-overview.page';
+import { WhipstockMltChecklistPage } from '../pages/Engineering & Modeling/Drilling Engineering/whipstock-mlt-checklist.page';
+import { DrillingEngineeringDesChecklistPage } from '../pages/Engineering & Modeling/Drilling Engineering/drilling-engineering-des-checklist.page';
+import { AppendixPage } from '../pages/Engineering & Modeling/Drilling Engineering/appendix.page';
+import { SubsurfaceSectionObjectivesAndKpisPage } from '../pages/Engineering & Modeling/Subsurface/section-objectives-and-kpis.page';
+import { WellTargetsSubsurfaceSummaryPage } from '../pages/Engineering & Modeling/Subsurface/well-targets-subsurface-summary.page';
+import { SubsurfaceLessonsLearnedPage } from '../pages/Engineering & Modeling/Subsurface/lessons-learned-from-offsets.page';
+import { SubsurfaceBestPracticePage } from '../pages/Engineering & Modeling/Subsurface/best-practice-considered.page';
+import { SubsurfaceRiskManagementPrognosisPage } from '../pages/Engineering & Modeling/Subsurface/risk-management-prognosis.page';
+import { GeosteeringPreJobPlanningPage } from '../pages/Engineering & Modeling/Subsurface/geosteering-pre-job-planning.page';
+import { AdvancedProcessingInterpretationPage } from '../pages/Engineering & Modeling/Subsurface/advanced-processing-interpretation.page';
+import { SubsurfaceAppendixPage } from '../pages/Engineering & Modeling/Subsurface/appendix.page';
+import { OperationsSectionObjectivesAndKpisPage } from '../pages/Engineering & Modeling/Operations/section-objectives-and-kpis.page';
+import { SurveyingProgramPage } from '../pages/Trajectory/surveying-program.page';
+import { OperationsFilePanelsPage } from '../pages/Engineering & Modeling/Operations/operations-file-panels.page';
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -47,6 +63,22 @@ type Fixtures = {
   bestPracticePage: BestPracticeConsideredPage;
   bhaPage: BhaPage;
   bitHoleOpenerPage: BitHoleOpenerDetailsPage;
+  optimumOperatingWindowPage: OptimumOperatingWindowPage;
+  whipstockOverviewPage: WhipstockOverviewPage;
+  whipstockMltPage: WhipstockMltChecklistPage;
+  drillingEngineeringDesPage: DrillingEngineeringDesChecklistPage;
+  appendixPage: AppendixPage;
+  subsurfaceObjectivesPage: SubsurfaceSectionObjectivesAndKpisPage;
+  subsurfaceWellTargetsPage: WellTargetsSubsurfaceSummaryPage;
+  subsurfaceLessonsLearnedPage: SubsurfaceLessonsLearnedPage;
+  subsurfaceBestPracticePage: SubsurfaceBestPracticePage;
+  subsurfaceRiskPage: SubsurfaceRiskManagementPrognosisPage;
+  subsurfaceGeosteeringPage: GeosteeringPreJobPlanningPage;
+  subsurfaceAdvancedProcessingPage: AdvancedProcessingInterpretationPage;
+  subsurfaceAppendixPage: SubsurfaceAppendixPage;
+  operationsObjectivesPage: OperationsSectionObjectivesAndKpisPage;
+  surveyingProgramPage: SurveyingProgramPage;
+  operationsFilesPage: OperationsFilePanelsPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -122,6 +154,54 @@ export const test = base.extend<Fixtures>({
   },
   bitHoleOpenerPage: async ({ page }, use) => {
     await use(new BitHoleOpenerDetailsPage(page));
+  },
+  optimumOperatingWindowPage: async ({ page }, use) => {
+    await use(new OptimumOperatingWindowPage(page));
+  },
+  whipstockOverviewPage: async ({ page }, use) => {
+    await use(new WhipstockOverviewPage(page));
+  },
+  whipstockMltPage: async ({ page }, use) => {
+    await use(new WhipstockMltChecklistPage(page));
+  },
+  drillingEngineeringDesPage: async ({ page }, use) => {
+    await use(new DrillingEngineeringDesChecklistPage(page));
+  },
+  appendixPage: async ({ page }, use) => {
+    await use(new AppendixPage(page));
+  },
+  subsurfaceObjectivesPage: async ({ page }, use) => {
+    await use(new SubsurfaceSectionObjectivesAndKpisPage(page));
+  },
+  subsurfaceWellTargetsPage: async ({ page }, use) => {
+    await use(new WellTargetsSubsurfaceSummaryPage(page));
+  },
+  subsurfaceLessonsLearnedPage: async ({ page }, use) => {
+    await use(new SubsurfaceLessonsLearnedPage(page));
+  },
+  subsurfaceBestPracticePage: async ({ page }, use) => {
+    await use(new SubsurfaceBestPracticePage(page));
+  },
+  subsurfaceRiskPage: async ({ page }, use) => {
+    await use(new SubsurfaceRiskManagementPrognosisPage(page));
+  },
+  subsurfaceGeosteeringPage: async ({ page }, use) => {
+    await use(new GeosteeringPreJobPlanningPage(page));
+  },
+  subsurfaceAdvancedProcessingPage: async ({ page }, use) => {
+    await use(new AdvancedProcessingInterpretationPage(page));
+  },
+  subsurfaceAppendixPage: async ({ page }, use) => {
+    await use(new SubsurfaceAppendixPage(page));
+  },
+  operationsObjectivesPage: async ({ page }, use) => {
+    await use(new OperationsSectionObjectivesAndKpisPage(page));
+  },
+  surveyingProgramPage: async ({ page }, use) => {
+    await use(new SurveyingProgramPage(page));
+  },
+  operationsFilesPage: async ({ page }, use) => {
+    await use(new OperationsFilePanelsPage(page));
   },
 });
 

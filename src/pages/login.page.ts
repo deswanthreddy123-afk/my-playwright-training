@@ -112,6 +112,14 @@ export class LoginPage {
     await this.openSidebarPage('Engineering & Modeling', 'engineering-modeling', 'drilling-engineering');
   }
 
+  async openEngineeringModelingSubsurface(): Promise<void> {
+    await this.openSidebarPage('Engineering & Modeling', 'engineering-modeling', 'subsurface');
+  }
+
+  async openEngineeringModelingOperations(): Promise<void> {
+    await this.openSidebarPage('Engineering & Modeling', 'engineering-modeling', 'operations');
+  }
+
   private async openSidebarPage(group: string, groupPath: string, subPage: string): Promise<void> {
     await this.openDesignTrajectory();
     // Offset Well Analysis and Engineering & Modeling have sub-links with the same names,

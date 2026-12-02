@@ -42,10 +42,15 @@ export class SectionObjectivesAndKpisPage extends DrillingEngineeringSectionPage
     await expect(this.editorContainer('KPI').locator('.ql-editor')).toBeVisible();
   }
 
+  // The page the panel is on. Subsurface overrides this, since it has the same panel.
+  protected async openPage(): Promise<void> {
+    await this.openDrillingEngineering();
+  }
+
   // Loads the design again so the editors show what was saved, not what is still in the page.
   async reopenPanel(): Promise<void> {
     const holeSection = this.holeSection;
-    await this.openDrillingEngineering();
+    await this.openPage();
     await this.selectHoleSection(holeSection);
     await this.expandPanel();
   }

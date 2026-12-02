@@ -145,6 +145,72 @@ Surprises editors share `src/pages/rich-text-editor.ts`. The Copy to Domains /
 Copy to Sections buttons and Mark as Completed are not touched, and saving
 moves a Not Started section to In Progress.
 
+`Engineering & Modeling/Subsurface/Section-Objectives-and-KPIs.feature` runs the
+same scenario on Engineering & Modeling > Subsurface (the
+`/engineering-modeling/subsurface` link), which has an identical Section
+Objectives and KPIs panel in the `6.250 (in) Section` tab: delete any existing
+text first, enter the Kannada text, click the empty area to save, Translate, do
+the same in KPI, then reload and check both saved texts. It reuses the Drilling
+Engineering page object, overriding only the page it opens. Its step phrases
+include "Subsurface" so they don't clash with the Drilling Engineering ones.
+
+`Engineering & Modeling/Operations/Section-Objectives-and-KPIs.feature` runs the
+same scenario on Engineering & Modeling > Operations (the
+`/engineering-modeling/operations` link), whose `6.250 (in) Section` tab has an
+identical Section Objectives and KPIs panel. It reuses the Drilling Engineering
+page object, overriding only the page it opens, and its step phrases include
+"Operations". It has the tag `@operations-section-objectives-kpis`; run it by
+tag because three features share this file name. Like the others it leaves the
+Kannada text in both editors and moves the section to In Progress.
+
+`Engineering & Modeling/Operations/` also holds eight file-management features,
+one per section, each running the nine 3D Plot scenarios in that section of the
+Operations page's `6.250 (in) Section` tab (72 tests; each section has one
+uploader): `Lessons-Learned-from-Offsets`, `Best-Practice-Considered`,
+`Recorded-Deliverables`, `Real-Time-Deliverables`, `Final-Customer-Deliverables`,
+`Communication-Protocol`, `Customer-File-Naming` and `Logging-Procedures`. They
+share one step file, `Operations-File-Management.step.ts`, which takes the
+section name, and one page file, `operations-file-panels.page.ts`, which builds
+a panel page per section on top of `drilling-engineering-file-panel.page.ts`.
+Each feature has its own tag, such as `@operations-recorded-deliverables`. They use
+`testdata/Testing.jpg` and leave it in the section's uploader. The Copy buttons,
+the Import / Editor toggle and Mark as Completed (where present) are not touched.
+
+`Engineering & Modeling/Subsurface/Well-Targets-Subsurface-Summary.feature`,
+`Lessons-Learned-from-Offsets.feature` and `Best-Practice-Considered.feature`
+run the nine 3D Plot file scenarios in those sections of the Subsurface page's
+`6.250 (in) Section` tab (27 tests; each section has one uploader). They use
+`testdata/Testing.jpg`, the shared `drilling-engineering-file-panel.page.ts`
+and a small `subsurface-file-panel.page.ts` that opens the Subsurface page. The
+Reservoir Type dropdown, Copy buttons, Import / Editor toggle and Mark as
+Completed are not touched. The Lessons Learned and Best Practice file names
+match the Drilling Engineering ones, so run them by tag (`@subsurface-well-targets`,
+`@subsurface-lessons-learned`, `@subsurface-best-practice`) rather than by file name.
+
+`Engineering & Modeling/Subsurface/Geosteering-Pre-Job-Planning.feature`,
+`Advanced-Processing-Interpretation.feature` (the section is "Advanced
+Processing/Interpretation"; the slash is dropped from the file name) and
+`Appendix.feature` run the same nine file scenarios in those sections of the
+Subsurface page's `6.250 (in) Section` tab (27 tests; each section has one
+uploader, and Geosteering and Appendix have no Mark as Completed toggle). The
+Copy to Sections button and the Import / Editor toggle are not touched. Their
+tags are `@subsurface-geosteering`, `@subsurface-advanced-processing` and
+`@subsurface-appendix`. Because the Subsurface and Drilling Engineering
+Appendix files share a name, filter the Subsurface one with
+`Subsurface.Appendix`. Avoid `|` in a `--grep` passed through `concurrently`: the
+shell reads it as a pipe.
+
+`Engineering & Modeling/Subsurface/Risk-Management-Prognosis.feature` runs the
+Drilling Engineering risk scenario on the Subsurface page's `6.250 (in) Section`
+tab: Add Row, Risk `SAMPLE`, Consequences `TEST`, Initial RPC `II — Significant`
+/ `E — Extremely Improbable`, Prevention `123456` and Mitigation `ABCDEFGHIJ`
+(each edited and confirmed), Residual RPC `IV — Negligible` / `A — Frequent`,
+then Add, with the same checks that Add stays disabled until the Residual RPC is
+set and that the new table row matches column by column. Each run adds one more
+row. It reuses the Drilling Engineering risk page object, and runs by the
+`@subsurface-risk-management` tag. The Generate Risks and Copy buttons and Mark
+as Completed are not touched, and adding a risk moves the section to In Progress.
+
 `Engineering & Modeling/Drilling Engineering/Risk-Management-Prognosis.feature`
 opens the same `6.250 (in) Section` tab and expands Risk Management +
 Prognosis, then clicks Add Row, which opens a side drawer. It enters Risk
@@ -188,6 +254,61 @@ tests; the fourth uploader is Reamer Design, not a second Sparta Summary). Like
 BHA, each uploader is a `Rule:` heading with its own nine scenarios. BHA
 and this panel share `multi-uploader-sections.page.ts`, which scopes each
 action to one named uploader.
+
+`Engineering & Modeling/Drilling Engineering/Optimum-Operating-Window.feature`
+runs in the `2.830 (in) Section` tab, not 6.250: the 6.250 table currently has
+no rows (only "No operating window entries added yet"), while 2.830 still has
+the five default rows (Drilling ROP, Drilling RPM, Flow Rate, Mud Weight
+Drilling, WOB) with `-` values. One scenario clicks the pencil Edit button on
+Drilling ROP, fills Min `10`, Max `50` and Driver `Sensor` in the side drawer,
+and clicks Save. The other fills all five rows (ROP `ft/hr` 10/50, RPM `rpm`
+20/40, Flow Rate `gpm` 30/60, Mud Weight Drilling `ppg` 40/70, WOB `klb`
+50/80, all driver `Sensor`) and checks the table. Units are already set on
+every row except WOB, which must be chosen (`klb`). The Operating Window name
+is read-only, the app's header says "Max Technical Limit", and the number
+fields only register after losing focus. The test fails with a clear message if
+the table has no rows. The Add Row, Copy to Sections and Delete buttons, the
+uploader and Mark as Completed are not touched, and saving moves the section to
+In Progress. The same panel has one image/PDF uploader below the table; the
+feature groups the two row scenarios under `Rule: Operating window rows` and the
+nine Lessons Learned file scenarios (delete, upload, cancel/confirm delete,
+second upload, Schematic upload, download, cancel/confirm overwrite) under
+`Rule: File upload`, using `testdata/Testing.jpg`.
+
+`Engineering & Modeling/Drilling Engineering/Whipstock-Overview.feature` runs
+the nine Lessons Learned file scenarios in the Whipstock Overview section of the
+`6.250 (in) Section` tab (exact title match, so the "Whipstock / MLT ..." section
+below it is not matched).
+
+`Engineering & Modeling/Drilling Engineering/Appendix.feature` runs the same nine
+Lessons Learned file scenarios in the Appendix section of the `6.250 (in)
+Section` tab (exact title match). The Copy to Sections button, the Import /
+Editor toggle and Mark as Completed are not touched.
+
+`Engineering & Modeling/Drilling Engineering/Whipstock-MLT-Casing-Cement-Formation-Trajectory-Surveying.feature`
+clicks Edit on the Whipstock / MLT section (`6.250 (in) Section`), selects Yes
+for every question in its eight tabs (Trajectory 5, Surveying 2, Casing/Cement
+3, Formation 4, Window Quality 4, Fallback 1, MLT or Planned whipstock 2, DES
+Verification Checklist 18; three radios per question, found by their Yes
+label), clicks Save, reloads and checks each tab. Known app problem: the
+Trajectory tab does not keep Yes on its own. Save stays disabled until text is
+typed into a question's "Ladder Plot / Well Plan" box, and when other tabs are
+saved the Trajectory answers are dropped. By request the test does not type
+anything, so it fails with `Trajectory: 0 of 5 answers saved as Yes` while the
+other seven tabs pass. If every answer is already saved, Save is disabled and
+the edit is cancelled. The optional comment boxes and Mark as Completed are
+not touched, and saving moves the section to In Progress.
+
+`Engineering & Modeling/Drilling Engineering/Drilling-Engineering-DES-Verification-Checklist.feature`
+does the same for the DES Verification Checklist section of the `6.250 (in)
+Section` tab (the one with the Overall Progress bars, not the Trajectory page's
+checklist). It clicks Edit, selects Yes for every question in the six tabs (BHA
+14, T&D 9, Wellplan Hydraulics 8, MaxBHA 2, MaxBHA Equilibrium 2, Force 3; 38
+in all), clicks Save, reloads and checks each tab. The Sign-Offs & Approvals
+tab, Sign Document, the Yes to all button and the comment boxes are not used.
+The tab strip scrolls in a narrow window and its Next arrow can cover the last
+tab, so tabs are switched with a direct click event. This and the Whipstock / MLT
+checklist share `yes-checklist.page.ts`.
 
 `Offset Well Analysis/Offset-Well-Run-Details.feature` opens the same section
 path, expands Offset Well Run Details, and selects `# 863`, `#1`, `#119`, `#867`
