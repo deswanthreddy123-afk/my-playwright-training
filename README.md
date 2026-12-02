@@ -169,8 +169,8 @@ Operations page's `6.250 (in) Section` tab (72 tests; each section has one
 uploader): `Lessons-Learned-from-Offsets`, `Best-Practice-Considered`,
 `Recorded-Deliverables`, `Real-Time-Deliverables`, `Final-Customer-Deliverables`,
 `Communication-Protocol`, `Customer-File-Naming` and `Logging-Procedures`. Each has its
-own step file (a two-line call to `registerOperationsFileSteps` in
-`src/steps/operations-file-steps.ts`, which takes the section name) and its own page
+own step file (literal step phrases for that section, so the Cucumber extension can match
+them) and its own page
 file (for example `recorded-deliverables.page.ts`), all built on
 `operations-file-panel.page.ts` and `drilling-engineering-file-panel.page.ts`;
 `operations-file-panels.page.ts` hands out the page for a section name.
