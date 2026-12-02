@@ -168,14 +168,25 @@ one per section, each running the nine 3D Plot scenarios in that section of the
 Operations page's `6.250 (in) Section` tab (72 tests; each section has one
 uploader): `Lessons-Learned-from-Offsets`, `Best-Practice-Considered`,
 `Recorded-Deliverables`, `Real-Time-Deliverables`, `Final-Customer-Deliverables`,
-`Communication-Protocol`, `Customer-File-Naming` and `Logging-Procedures`. They
-share one step file, `Operations-File-Management.step.ts`, which takes the
-section name, and one page file, `operations-file-panels.page.ts`, which builds
-a panel page per section on top of `drilling-engineering-file-panel.page.ts`.
+`Communication-Protocol`, `Customer-File-Naming` and `Logging-Procedures`. Each has its
+own step file (a two-line call to `registerOperationsFileSteps` in
+`src/steps/operations-file-steps.ts`, which takes the section name) and its own page
+file (for example `recorded-deliverables.page.ts`), all built on
+`operations-file-panel.page.ts` and `drilling-engineering-file-panel.page.ts`;
+`operations-file-panels.page.ts` hands out the page for a section name.
 Each feature has its own tag, such as `@operations-recorded-deliverables`. They use
 `testdata/Testing.jpg` and leave it in the section's uploader. The Copy buttons,
 the Import / Editor toggle and Mark as Completed (where present) are not touched.
 
+`Engineering & Modeling/Operations/Optimum-Operating-Window.feature` runs the
+Drilling Engineering Optimum Operating Window scenarios on the Operations page,
+all in the `6.250 (in) Section` tab, where the table still has its five default
+rows: `Rule: Operating window rows` (edit Drilling ROP to 10/50/Sensor, then fill
+all five rows with the Drilling Engineering values) and `Rule: File upload` (the
+nine 3D Plot file scenarios). It reuses the Drilling Engineering page object and
+only changes the page it opens, with step phrases that include "Operations".
+Run it by `@operations-optimum-operating-window`. It overwrites the table values
+and moves the section to In Progress, and leaves `Testing.jpg` in the uploader.
 `Engineering & Modeling/Subsurface/Well-Targets-Subsurface-Summary.feature`,
 `Lessons-Learned-from-Offsets.feature` and `Best-Practice-Considered.feature`
 run the nine 3D Plot file scenarios in those sections of the Subsurface page's

@@ -37,6 +37,7 @@ import { SubsurfaceAppendixPage } from '../pages/Engineering & Modeling/Subsurfa
 import { OperationsSectionObjectivesAndKpisPage } from '../pages/Engineering & Modeling/Operations/section-objectives-and-kpis.page';
 import { SurveyingProgramPage } from '../pages/Trajectory/surveying-program.page';
 import { OperationsFilePanelsPage } from '../pages/Engineering & Modeling/Operations/operations-file-panels.page';
+import { OperationsOptimumOperatingWindowPage } from '../pages/Engineering & Modeling/Operations/optimum-operating-window.page';
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -79,6 +80,7 @@ type Fixtures = {
   operationsObjectivesPage: OperationsSectionObjectivesAndKpisPage;
   surveyingProgramPage: SurveyingProgramPage;
   operationsFilesPage: OperationsFilePanelsPage;
+  operationsOptimumPage: OperationsOptimumOperatingWindowPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -202,6 +204,9 @@ export const test = base.extend<Fixtures>({
   },
   operationsFilesPage: async ({ page }, use) => {
     await use(new OperationsFilePanelsPage(page));
+  },
+  operationsOptimumPage: async ({ page }, use) => {
+    await use(new OperationsOptimumOperatingWindowPage(page));
   },
 });
 

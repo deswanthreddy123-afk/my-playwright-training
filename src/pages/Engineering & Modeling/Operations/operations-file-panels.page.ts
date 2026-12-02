@@ -1,51 +1,42 @@
 import { Page } from '@playwright/test';
-import { DrillingEngineeringFilePanelPage } from '../Drilling Engineering/drilling-engineering-file-panel.page';
+import { OperationsFilePanelPage } from './operations-file-panel.page';
+import { BestPracticeConsideredOperationsPage } from './best-practice-considered.page';
+import { CommunicationProtocolPage } from './communication-protocol.page';
+import { CustomerFileNamingPage } from './customer-file-naming.page';
+import { FinalCustomerDeliverablesPage } from './final-customer-deliverables.page';
+import { OperationsLessonsLearnedPage } from './lessons-learned-from-offsets.page';
+import { LoggingProceduresPage } from './logging-procedures.page';
+import { RealTimeDeliverablesPage } from './real-time-deliverables.page';
+import { RecordedDeliverablesPage } from './recorded-deliverables.page';
 
-export const OPERATIONS_FILE_SECTIONS = [
-  'Lessons Learned from Offsets',
-  'Best Practice Considered',
-  'Recorded Deliverables',
-  'Real Time Deliverables',
-  'Final Customer Deliverables',
-  'Communication Protocol',
-  'Customer File Naming',
-  'Logging Procedures',
-] as const;
+// One page class per Operations file section, keyed by the section's title.
+const OPERATIONS_FILE_PAGES: Record<string, new (page: Page) => OperationsFilePanelPage> = {
+  'Lessons Learned from Offsets': OperationsLessonsLearnedPage,
+  'Best Practice Considered': BestPracticeConsideredOperationsPage,
+  'Recorded Deliverables': RecordedDeliverablesPage,
+  'Real Time Deliverables': RealTimeDeliverablesPage,
+  'Final Customer Deliverables': FinalCustomerDeliverablesPage,
+  'Communication Protocol': CommunicationProtocolPage,
+  'Customer File Naming': CustomerFileNamingPage,
+  'Logging Procedures': LoggingProceduresPage,
+};
 
-// An image/PDF upload panel on Engineering & Modeling > Operations. It has the same hole-section
-// tabs and panels as Drilling Engineering, so only the page it opens and the title differ.
-class OperationsFilePanel extends DrillingEngineeringFilePanelPage {
-  constructor(
-    page: Page,
-    private readonly title: string,
-  ) {
-    super(page);
-  }
-
-  protected get panelTitle(): RegExp {
-    return new RegExp(`^\\s*${this.title}\\s*$`);
-  }
-
-  async openOperations(): Promise<void> {
-    await this.openEngineeringModelingOperations();
-  }
-}
-
-// One panel page per section, so each keeps its own tab and file state.
+// Hands out one page per section, so each keeps its own tab and file state.
 export class OperationsFilePanelsPage {
-  private readonly panels = new Map<string, OperationsFilePanel>();
+  private readonly panels = new Map<string, OperationsFilePanelPage>();
 
   constructor(private readonly page: Page) {}
 
-  section(name: string): OperationsFilePanel {
-    if (!OPERATIONS_FILE_SECTIONS.some((candidate) => candidate === name)) {
+  section(name: string): OperationsFilePanelPage {
+    const PageClass = OPERATIONS_FILE_PAGES[name];
+    if (!PageClass) {
       throw new Error(
-        `Unknown Operations section "${name}"; expected one of ${OPERATIONS_FILE_SECTIONS.join(', ')}`,
+        `Unknown Operations section "${name}"; expected one of ${Object.keys(OPERATIONS_FILE_PAGES).join(', ')}`,
       );
     }
     let panel = this.panels.get(name);
     if (!panel) {
-      panel = new OperationsFilePanel(this.page, name);
+      panel = new PageClass(this.page);
       this.panels.set(name, panel);
     }
     return panel;
