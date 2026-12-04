@@ -96,3 +96,17 @@ Then(
     await operationsFilesPage.section(SECTION).overwrite();
   },
 );
+
+When(
+  'the user clicks the Rename button for the second file in the "Recorded Deliverables" Operations section to rename it to {string}',
+  async ({ operationsFilesPage }, newName: string) => {
+    await operationsFilesPage.section(SECTION).beginRename(newName);
+  },
+);
+
+Then(
+  'the "Recorded Deliverables" Operations section shows the file renamed to {string}',
+  async ({ operationsFilesPage }, name: string) => {
+    await operationsFilesPage.section(SECTION).verifyRenamed(name);
+  },
+);

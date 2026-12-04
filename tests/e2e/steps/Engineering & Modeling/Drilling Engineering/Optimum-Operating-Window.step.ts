@@ -93,7 +93,6 @@ Then(
   },
 );
 
-
 Then(
   'the user deletes an existing Optimum Operating Window file',
   async ({ optimumOperatingWindowPage: { files } }) => {
@@ -127,6 +126,20 @@ Then(
   'the user uploads a second file to Optimum Operating Window',
   async ({ optimumOperatingWindowPage: { files } }) => {
     await files.uploadSecond();
+  },
+);
+
+When(
+  'the user clicks the Rename button for the second Optimum Operating Window file to rename it to {string}',
+  async ({ optimumOperatingWindowPage: { files } }, newName: string) => {
+    await files.beginRename(newName);
+  },
+);
+
+Then(
+  'the Optimum Operating Window file is renamed to {string}',
+  async ({ optimumOperatingWindowPage: { files } }, newName: string) => {
+    await files.verifyRenamed(newName);
   },
 );
 

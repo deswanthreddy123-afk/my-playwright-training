@@ -60,6 +60,20 @@ Then(
   },
 );
 
+When(
+  'the user clicks the Rename button for the second Subsurface Lessons Learned from Offsets file to rename it to {string}',
+  async ({ subsurfaceLessonsLearnedPage }, newName: string) => {
+    await subsurfaceLessonsLearnedPage.beginRename(newName);
+  },
+);
+
+Then(
+  'the Subsurface Lessons Learned from Offsets file is renamed to {string}',
+  async ({ subsurfaceLessonsLearnedPage }, newName: string) => {
+    await subsurfaceLessonsLearnedPage.verifyRenamed(newName);
+  },
+);
+
 Then(
   'the user uploads a Subsurface Lessons Learned from Offsets file to Schematic',
   async ({ subsurfaceLessonsLearnedPage }) => {

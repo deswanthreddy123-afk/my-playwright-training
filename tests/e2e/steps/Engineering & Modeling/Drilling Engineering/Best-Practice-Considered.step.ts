@@ -21,13 +21,10 @@ Given('the user expands the Best Practice Considered panel', async ({ bestPracti
   await bestPracticePage.expandPanel();
 });
 
-Then(
-  'the user deletes an existing Best Practice Considered file',
-  async ({ bestPracticePage }) => {
-    await bestPracticePage.ensureFile();
-    await bestPracticePage.deleteFile();
-  },
-);
+Then('the user deletes an existing Best Practice Considered file', async ({ bestPracticePage }) => {
+  await bestPracticePage.ensureFile();
+  await bestPracticePage.deleteFile();
+});
 
 When('the user uploads a file to Best Practice Considered', async ({ bestPracticePage }) => {
   await bestPracticePage.upload();
@@ -47,10 +44,21 @@ Then(
   },
 );
 
+Then('the user uploads a second file to Best Practice Considered', async ({ bestPracticePage }) => {
+  await bestPracticePage.uploadSecond();
+});
+
+When(
+  'the user clicks the Rename button for the second Best Practice Considered file to rename it to {string}',
+  async ({ bestPracticePage }, newName: string) => {
+    await bestPracticePage.beginRename(newName);
+  },
+);
+
 Then(
-  'the user uploads a second file to Best Practice Considered',
-  async ({ bestPracticePage }) => {
-    await bestPracticePage.uploadSecond();
+  'the Best Practice Considered file is renamed to {string}',
+  async ({ bestPracticePage }, newName: string) => {
+    await bestPracticePage.verifyRenamed(newName);
   },
 );
 

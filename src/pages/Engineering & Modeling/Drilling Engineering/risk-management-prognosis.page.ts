@@ -114,9 +114,13 @@ export class RiskManagementPrognosisPage extends DrillingEngineeringSectionPage 
     const cells = row.locator('td');
     await expect(cells.nth(0)).toHaveText(this.enteredRisk);
     await expect(cells.nth(1)).toHaveText(this.enteredConsequences);
-    await expect(cells.nth(2).locator('.p-tag')).toContainText(this.rpcScores.get('Initial RPC') ?? '');
+    await expect(cells.nth(2).locator('.p-tag')).toContainText(
+      this.rpcScores.get('Initial RPC') ?? '',
+    );
     await expect(cells.nth(3)).toHaveText(this.solutions.get('Prevention') ?? '');
     await expect(cells.nth(4)).toHaveText(this.solutions.get('Mitigation') ?? '');
-    await expect(cells.nth(5).locator('.p-tag')).toContainText(this.rpcScores.get('Residual RPC') ?? '');
+    await expect(cells.nth(5).locator('.p-tag')).toContainText(
+      this.rpcScores.get('Residual RPC') ?? '',
+    );
   }
 }

@@ -49,3 +49,10 @@ Feature: Operations Communication Protocol file management
   Scenario: Overwrite a Communication Protocol file
     When the user attempts to overwrite the file in the "Communication Protocol" Operations section
     Then the user overwrites the file in the "Communication Protocol" Operations section
+
+  @operations-communication-protocol
+  Scenario: Rename a Communication Protocol file
+    When the user clicks the Rename button for the second file in the "Communication Protocol" Operations section to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the "Communication Protocol" Operations section shows the file renamed to "TESTING DEMO"

@@ -49,3 +49,10 @@ Feature: Subsurface Appendix file management
   Scenario: Overwrite an Appendix file
     When the user attempts to overwrite the Subsurface Appendix file
     Then the user overwrites the Subsurface Appendix file
+
+  @subsurface-appendix
+  Scenario: Rename an Appendix file
+    When the user clicks the Rename button for the second Subsurface Appendix file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Subsurface Appendix file is renamed to "TESTING DEMO"

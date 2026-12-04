@@ -54,6 +54,20 @@ Then(
   },
 );
 
+When(
+  'the user clicks the Rename button for the second Lessons Learned from Offsets file to rename it to {string}',
+  async ({ lessonsLearnedPage }, newName: string) => {
+    await lessonsLearnedPage.beginRename(newName);
+  },
+);
+
+Then(
+  'the Lessons Learned from Offsets file is renamed to {string}',
+  async ({ lessonsLearnedPage }, newName: string) => {
+    await lessonsLearnedPage.verifyRenamed(newName);
+  },
+);
+
 Then(
   'the user uploads a Lessons Learned from Offsets file to Schematic',
   async ({ lessonsLearnedPage }) => {
@@ -61,12 +75,9 @@ Then(
   },
 );
 
-Then(
-  'the user downloads the Lessons Learned from Offsets file',
-  async ({ lessonsLearnedPage }) => {
-    await lessonsLearnedPage.downloadFile();
-  },
-);
+Then('the user downloads the Lessons Learned from Offsets file', async ({ lessonsLearnedPage }) => {
+  await lessonsLearnedPage.downloadFile();
+});
 
 When(
   'the user attempts to overwrite the Lessons Learned from Offsets file',

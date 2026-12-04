@@ -60,6 +60,20 @@ Then(
   },
 );
 
+When(
+  'the user clicks the Rename button for the second Subsurface Well Targets Subsurface Summary file to rename it to {string}',
+  async ({ subsurfaceWellTargetsPage }, newName: string) => {
+    await subsurfaceWellTargetsPage.beginRename(newName);
+  },
+);
+
+Then(
+  'the Subsurface Well Targets Subsurface Summary file is renamed to {string}',
+  async ({ subsurfaceWellTargetsPage }, newName: string) => {
+    await subsurfaceWellTargetsPage.verifyRenamed(newName);
+  },
+);
+
 Then(
   'the user uploads a Subsurface Well Targets Subsurface Summary file to Schematic',
   async ({ subsurfaceWellTargetsPage }) => {

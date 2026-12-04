@@ -50,3 +50,10 @@ Feature: Whipstock Overview file management
   Scenario: Overwrite a Whipstock Overview file
     When the user attempts to overwrite the Whipstock Overview file
     Then the user overwrites the Whipstock Overview file
+
+  @whipstock-overview
+  Scenario: Rename a Whipstock Overview file
+    When the user clicks the Rename button for the second Whipstock Overview file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Whipstock Overview file is renamed to "TESTING DEMO"

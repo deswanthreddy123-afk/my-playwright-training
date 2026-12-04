@@ -49,3 +49,10 @@ Feature: Subsurface Geosteering Pre-Job Planning file management
   Scenario: Overwrite a Geosteering Pre-Job Planning file
     When the user attempts to overwrite the Subsurface Geosteering Pre-Job Planning file
     Then the user overwrites the Subsurface Geosteering Pre-Job Planning file
+
+  @subsurface-geosteering
+  Scenario: Rename a Geosteering Pre-Job Planning file
+    When the user clicks the Rename button for the second Subsurface Geosteering Pre-Job Planning file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Subsurface Geosteering Pre-Job Planning file is renamed to "TESTING DEMO"

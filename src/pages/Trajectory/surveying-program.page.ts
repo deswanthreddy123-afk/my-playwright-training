@@ -2,7 +2,10 @@ import { expect, Locator } from '@playwright/test';
 import { LoginPage } from '../login.page';
 import { RichTextEditor } from '../rich-text-editor';
 
-export const SURVEYING_PROGRAM_EDITORS = ['Survey Tool / Supplier', 'Frequency / Comments'] as const;
+export const SURVEYING_PROGRAM_EDITORS = [
+  'Survey Tool / Supplier',
+  'Frequency / Comments',
+] as const;
 type SurveyingProgramEditor = (typeof SURVEYING_PROGRAM_EDITORS)[number];
 
 // The Surveying Program editors live in the "Survey Program" panel on the Trajectory page. The
@@ -23,7 +26,9 @@ export class SurveyingProgramPage extends LoginPage {
 
   private field(name: SurveyingProgramEditor): Locator {
     return this.tabPanel.locator('.form-field').filter({
-      has: this.page.locator('.field-label').filter({ hasText: new RegExp(`^\\s*${name.replace('/', '\\/')}\\s*$`) }),
+      has: this.page
+        .locator('.field-label')
+        .filter({ hasText: new RegExp(`^\\s*${name.replace('/', '\\/')}\\s*$`) }),
     });
   }
 
@@ -31,7 +36,9 @@ export class SurveyingProgramPage extends LoginPage {
   editor(name: string): RichTextEditor {
     const known = SURVEYING_PROGRAM_EDITORS.find((candidate) => candidate === name);
     if (!known) {
-      throw new Error(`Unknown editor "${name}"; expected one of ${SURVEYING_PROGRAM_EDITORS.join(', ')}`);
+      throw new Error(
+        `Unknown editor "${name}"; expected one of ${SURVEYING_PROGRAM_EDITORS.join(', ')}`,
+      );
     }
     let editor = this.editors.get(known);
     if (!editor) {

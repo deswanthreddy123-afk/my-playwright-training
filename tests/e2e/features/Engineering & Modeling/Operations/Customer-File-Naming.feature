@@ -49,3 +49,10 @@ Feature: Operations Customer File Naming file management
   Scenario: Overwrite a Customer File Naming file
     When the user attempts to overwrite the file in the "Customer File Naming" Operations section
     Then the user overwrites the file in the "Customer File Naming" Operations section
+
+  @operations-customer-file-naming
+  Scenario: Rename a Customer File Naming file
+    When the user clicks the Rename button for the second file in the "Customer File Naming" Operations section to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the "Customer File Naming" Operations section shows the file renamed to "TESTING DEMO"

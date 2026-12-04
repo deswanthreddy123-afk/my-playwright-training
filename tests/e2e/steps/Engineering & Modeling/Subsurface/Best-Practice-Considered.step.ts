@@ -60,6 +60,20 @@ Then(
   },
 );
 
+When(
+  'the user clicks the Rename button for the second Subsurface Best Practice Considered file to rename it to {string}',
+  async ({ subsurfaceBestPracticePage }, newName: string) => {
+    await subsurfaceBestPracticePage.beginRename(newName);
+  },
+);
+
+Then(
+  'the Subsurface Best Practice Considered file is renamed to {string}',
+  async ({ subsurfaceBestPracticePage }, newName: string) => {
+    await subsurfaceBestPracticePage.verifyRenamed(newName);
+  },
+);
+
 Then(
   'the user uploads a Subsurface Best Practice Considered file to Schematic',
   async ({ subsurfaceBestPracticePage }) => {

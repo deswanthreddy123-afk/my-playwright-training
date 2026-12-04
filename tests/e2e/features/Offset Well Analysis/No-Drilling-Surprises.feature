@@ -49,6 +49,13 @@ Feature: No Drilling Surprises section
     Then the user overwrites the No Drilling Surprises file
 
   @no-drilling-surprises
+  Scenario: Rename a No Drilling Surprises file
+    When the user clicks the Rename button for the second No Drilling Surprises file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the No Drilling Surprises file is renamed to "TESTING DEMO"
+
+  @no-drilling-surprises
   Scenario: Translate the Kannada text in the No Drilling Surprises editor
     When the user enters this text in the No Drilling Surprises editor
       """

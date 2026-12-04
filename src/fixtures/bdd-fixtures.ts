@@ -38,6 +38,10 @@ import { OperationsSectionObjectivesAndKpisPage } from '../pages/Engineering & M
 import { SurveyingProgramPage } from '../pages/Trajectory/surveying-program.page';
 import { OperationsFilePanelsPage } from '../pages/Engineering & Modeling/Operations/operations-file-panels.page';
 import { OperationsOptimumOperatingWindowPage } from '../pages/Engineering & Modeling/Operations/optimum-operating-window.page';
+import { BridgingVerificationPage } from '../pages/Engineering & Modeling/Operations/bridging-verification.page';
+import { SdlFilePanelsPage } from '../pages/Engineering & Modeling/SDL/sdl-file-panels.page';
+import { FileRepositoryPage } from '../pages/Document Library/file-repository.page';
+import { BasisOfDesignPage } from '../pages/Well Details/basis-of-design.page';
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -81,6 +85,10 @@ type Fixtures = {
   surveyingProgramPage: SurveyingProgramPage;
   operationsFilesPage: OperationsFilePanelsPage;
   operationsOptimumPage: OperationsOptimumOperatingWindowPage;
+  operationsBridgingPage: BridgingVerificationPage;
+  sdlFilesPage: SdlFilePanelsPage;
+  fileRepositoryPage: FileRepositoryPage;
+  basisOfDesignPage: BasisOfDesignPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -198,6 +206,18 @@ export const test = base.extend<Fixtures>({
   },
   operationsObjectivesPage: async ({ page }, use) => {
     await use(new OperationsSectionObjectivesAndKpisPage(page));
+  },
+  operationsBridgingPage: async ({ page }, use) => {
+    await use(new BridgingVerificationPage(page));
+  },
+  sdlFilesPage: async ({ page }, use) => {
+    await use(new SdlFilePanelsPage(page));
+  },
+  fileRepositoryPage: async ({ page }, use) => {
+    await use(new FileRepositoryPage(page));
+  },
+  basisOfDesignPage: async ({ page }, use) => {
+    await use(new BasisOfDesignPage(page));
   },
   surveyingProgramPage: async ({ page }, use) => {
     await use(new SurveyingProgramPage(page));

@@ -46,3 +46,10 @@ Feature: Offset Well Details file management
   Scenario: Overwrite an Offset Well Details file
     When the user attempts to overwrite the Offset Well Details file
     Then the user overwrites the Offset Well Details file
+
+  @offset-well-details
+  Scenario: Rename an Offset Well Details file
+    When the user clicks the Rename button for the second Offset Well Details file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Offset Well Details file is renamed to "TESTING DEMO"

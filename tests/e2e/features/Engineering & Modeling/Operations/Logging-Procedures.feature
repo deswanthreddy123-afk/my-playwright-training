@@ -49,3 +49,10 @@ Feature: Operations Logging Procedures file management
   Scenario: Overwrite a Logging Procedures file
     When the user attempts to overwrite the file in the "Logging Procedures" Operations section
     Then the user overwrites the file in the "Logging Procedures" Operations section
+
+  @operations-logging-procedures
+  Scenario: Rename a Logging Procedures file
+    When the user clicks the Rename button for the second file in the "Logging Procedures" Operations section to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the "Logging Procedures" Operations section shows the file renamed to "TESTING DEMO"

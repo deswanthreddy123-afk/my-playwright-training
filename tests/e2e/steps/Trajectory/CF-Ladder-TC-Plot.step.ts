@@ -32,6 +32,17 @@ Then('the user uploads a second file to CF Plot', async ({ cfPlotPage }) => {
   await cfPlotPage.uploadSecond();
 });
 
+When(
+  'the user clicks the Rename button for the second CF Plot file to rename it to {string}',
+  async ({ cfPlotPage }, newName: string) => {
+    await cfPlotPage.beginRename(newName);
+  },
+);
+
+Then('the CF Plot file is renamed to {string}', async ({ cfPlotPage }, newName: string) => {
+  await cfPlotPage.verifyRenamed(newName);
+});
+
 Then('the user downloads the CF Plot file', async ({ cfPlotPage }) => {
   await cfPlotPage.downloadFile();
 });
@@ -69,6 +80,17 @@ Then('the user uploads a second file to Ladder Plot', async ({ ladderPlotPage })
   await ladderPlotPage.uploadSecond();
 });
 
+When(
+  'the user clicks the Rename button for the second Ladder Plot file to rename it to {string}',
+  async ({ ladderPlotPage }, newName: string) => {
+    await ladderPlotPage.beginRename(newName);
+  },
+);
+
+Then('the Ladder Plot file is renamed to {string}', async ({ ladderPlotPage }, newName: string) => {
+  await ladderPlotPage.verifyRenamed(newName);
+});
+
 Then('the user downloads the Ladder Plot file', async ({ ladderPlotPage }) => {
   await ladderPlotPage.downloadFile();
 });
@@ -104,6 +126,17 @@ Then('the user confirms the TC Plot delete action', async ({ tcPlotPage }) => {
 
 Then('the user uploads a second file to TC Plot', async ({ tcPlotPage }) => {
   await tcPlotPage.uploadSecond();
+});
+
+When(
+  'the user clicks the Rename button for the second TC Plot file to rename it to {string}',
+  async ({ tcPlotPage }, newName: string) => {
+    await tcPlotPage.beginRename(newName);
+  },
+);
+
+Then('the TC Plot file is renamed to {string}', async ({ tcPlotPage }, newName: string) => {
+  await tcPlotPage.verifyRenamed(newName);
 });
 
 Then('the user downloads the TC Plot file', async ({ tcPlotPage }) => {

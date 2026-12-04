@@ -86,3 +86,10 @@ Feature: Optimum Operating Window rows and files
     Scenario: Overwrite an Optimum Operating Window file
       When the user attempts to overwrite the Optimum Operating Window file
       Then the user overwrites the Optimum Operating Window file
+
+    @optimum-operating-window @oow-files
+    Scenario: Rename an Optimum Operating Window file
+      When the user clicks the Rename button for the second Optimum Operating Window file to rename it to "TESTING DEMO"
+      And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+      And the user clicks Save in the Rename File dialog
+      Then the Optimum Operating Window file is renamed to "TESTING DEMO"

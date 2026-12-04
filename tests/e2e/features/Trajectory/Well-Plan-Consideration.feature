@@ -46,3 +46,10 @@ Feature: Well Plan & Consideration file management
   Scenario: Overwrite a Well Plan file
     When the user attempts to overwrite the Well Plan file
     Then the user overwrites the Well Plan file
+
+  @well-plan
+  Scenario: Rename a Well Plan file
+    When the user clicks the Rename button for the second Well Plan file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Well Plan file is renamed to "TESTING DEMO"

@@ -18,10 +18,13 @@ Given('the user expands the Subsurface Appendix panel', async ({ subsurfaceAppen
   await subsurfaceAppendixPage.expandPanel();
 });
 
-Then('the user deletes an existing Subsurface Appendix file', async ({ subsurfaceAppendixPage }) => {
-  await subsurfaceAppendixPage.ensureFile();
-  await subsurfaceAppendixPage.deleteFile();
-});
+Then(
+  'the user deletes an existing Subsurface Appendix file',
+  async ({ subsurfaceAppendixPage }) => {
+    await subsurfaceAppendixPage.ensureFile();
+    await subsurfaceAppendixPage.deleteFile();
+  },
+);
 
 When('the user uploads a file to Subsurface Appendix', async ({ subsurfaceAppendixPage }) => {
   await subsurfaceAppendixPage.upload();
@@ -45,6 +48,20 @@ Then(
   'the user uploads a second file to Subsurface Appendix',
   async ({ subsurfaceAppendixPage }) => {
     await subsurfaceAppendixPage.uploadSecond();
+  },
+);
+
+When(
+  'the user clicks the Rename button for the second Subsurface Appendix file to rename it to {string}',
+  async ({ subsurfaceAppendixPage }, newName: string) => {
+    await subsurfaceAppendixPage.beginRename(newName);
+  },
+);
+
+Then(
+  'the Subsurface Appendix file is renamed to {string}',
+  async ({ subsurfaceAppendixPage }, newName: string) => {
+    await subsurfaceAppendixPage.verifyRenamed(newName);
   },
 );
 

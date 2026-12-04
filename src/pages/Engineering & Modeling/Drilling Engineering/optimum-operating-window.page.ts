@@ -46,7 +46,10 @@ export class OptimumOperatingWindowPage extends DrillingEngineeringSectionPage {
 
   private row(name: string): Locator {
     return this.panel.locator('tbody tr').filter({
-      has: this.page.locator('td').first().filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) }),
+      has: this.page
+        .locator('td')
+        .first()
+        .filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) }),
     });
   }
 
@@ -60,9 +63,10 @@ export class OptimumOperatingWindowPage extends DrillingEngineeringSectionPage {
   private async waitForRows(): Promise<void> {
     const firstRow = this.panel.locator('tbody tr').first();
     await expect(firstRow).toBeVisible({ timeout: 30000 });
-    await expect(firstRow, 'The Optimum Operating Window table has no rows to edit').not.toContainText(
-      'No operating window entries',
-    );
+    await expect(
+      firstRow,
+      'The Optimum Operating Window table has no rows to edit',
+    ).not.toContainText('No operating window entries');
   }
 
   async clickEdit(name: string): Promise<void> {

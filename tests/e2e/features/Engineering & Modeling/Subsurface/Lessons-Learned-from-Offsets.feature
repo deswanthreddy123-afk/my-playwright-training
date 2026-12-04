@@ -50,3 +50,10 @@ Feature: Subsurface Lessons Learned from Offsets file management
   Scenario: Overwrite a Lessons Learned from Offsets file
     When the user attempts to overwrite the Subsurface Lessons Learned from Offsets file
     Then the user overwrites the Subsurface Lessons Learned from Offsets file
+
+  @subsurface-lessons-learned
+  Scenario: Rename a Lessons Learned from Offsets file
+    When the user clicks the Rename button for the second Subsurface Lessons Learned from Offsets file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Subsurface Lessons Learned from Offsets file is renamed to "TESTING DEMO"

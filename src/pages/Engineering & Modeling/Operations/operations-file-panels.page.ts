@@ -8,6 +8,7 @@ import { OperationsLessonsLearnedPage } from './lessons-learned-from-offsets.pag
 import { LoggingProceduresPage } from './logging-procedures.page';
 import { RealTimeDeliverablesPage } from './real-time-deliverables.page';
 import { RecordedDeliverablesPage } from './recorded-deliverables.page';
+import { OperationsAppendixPage } from './appendix.page';
 
 // One page class per Operations file section, keyed by the section's title.
 const OPERATIONS_FILE_PAGES: Record<string, new (page: Page) => OperationsFilePanelPage> = {
@@ -19,6 +20,7 @@ const OPERATIONS_FILE_PAGES: Record<string, new (page: Page) => OperationsFilePa
   'Communication Protocol': CommunicationProtocolPage,
   'Customer File Naming': CustomerFileNamingPage,
   'Logging Procedures': LoggingProceduresPage,
+  Appendix: OperationsAppendixPage,
 };
 
 // Hands out one page per section, so each keeps its own tab and file state.

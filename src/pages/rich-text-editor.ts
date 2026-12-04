@@ -71,7 +71,10 @@ export class RichTextEditor {
     );
     await action();
     const response = await saved;
-    expect(response.ok(), `Saving ${this.label} failed with HTTP ${response.status()}`).toBeTruthy();
+    expect(
+      response.ok(),
+      `Saving ${this.label} failed with HTTP ${response.status()}`,
+    ).toBeTruthy();
     // The request carries the editor HTML as base64; compare the visible text only.
     const encoded = /"TextContent":"([^"]*)"/.exec(response.request().postData() ?? '')?.[1] ?? '';
     const requestText = Buffer.from(encoded, 'base64')
@@ -102,7 +105,9 @@ export class RichTextEditor {
   }
 
   async verifyTranslated(): Promise<void> {
-    expect(this.enteredText, `No text was entered in ${this.label} before translating`).not.toBe('');
+    expect(this.enteredText, `No text was entered in ${this.label} before translating`).not.toBe(
+      '',
+    );
     // The translation is Latin-script text, so any remaining Kannada characters mean it did not translate.
     await expect(this.editor).toHaveText(/^[A-Za-z][A-Za-z .'-]*$/, { timeout: 30000 });
     const translated = (await this.editor.innerText()).trim();

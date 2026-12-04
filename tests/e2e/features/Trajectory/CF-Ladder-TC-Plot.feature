@@ -43,6 +43,13 @@ Feature: CF Plot / Ladder Plot / TC Plot file management
     When the user attempts to overwrite the CF Plot file
     Then the user overwrites the CF Plot file
 
+  @cf-plot
+  Scenario: Rename a CF Plot file
+    When the user clicks the Rename button for the second CF Plot file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the CF Plot file is renamed to "TESTING DEMO"
+
   @ladder-plot
   Scenario: Delete an existing Ladder Plot file
     Then the user deletes an existing Ladder Plot file
@@ -78,6 +85,13 @@ Feature: CF Plot / Ladder Plot / TC Plot file management
     When the user attempts to overwrite the Ladder Plot file
     Then the user overwrites the Ladder Plot file
 
+  @ladder-plot
+  Scenario: Rename a Ladder Plot file
+    When the user clicks the Rename button for the second Ladder Plot file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Ladder Plot file is renamed to "TESTING DEMO"
+
   @tc-plot
   Scenario: Delete an existing TC Plot file
     Then the user deletes an existing TC Plot file
@@ -112,3 +126,11 @@ Feature: CF Plot / Ladder Plot / TC Plot file management
   Scenario: Overwrite a TC Plot file
     When the user attempts to overwrite the TC Plot file
     Then the user overwrites the TC Plot file
+
+  # Ladder Plot and TC Plot share one file list on the server, so TC Plot needs its own name.
+  @tc-plot
+  Scenario: Rename a TC Plot file
+    When the user clicks the Rename button for the second TC Plot file to rename it to "TESTING DEMO TC"
+    And the user changes the file name to "TESTING DEMO TC" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the TC Plot file is renamed to "TESTING DEMO TC"

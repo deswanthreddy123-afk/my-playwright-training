@@ -49,3 +49,10 @@ Feature: Operations Final Customer Deliverables file management
   Scenario: Overwrite a Final Customer Deliverables file
     When the user attempts to overwrite the file in the "Final Customer Deliverables" Operations section
     Then the user overwrites the file in the "Final Customer Deliverables" Operations section
+
+  @operations-final-customer-deliverables
+  Scenario: Rename a Final Customer Deliverables file
+    When the user clicks the Rename button for the second file in the "Final Customer Deliverables" Operations section to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the "Final Customer Deliverables" Operations section shows the file renamed to "TESTING DEMO"

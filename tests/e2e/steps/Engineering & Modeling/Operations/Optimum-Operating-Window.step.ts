@@ -123,6 +123,20 @@ Then(
   },
 );
 
+When(
+  'the user clicks the Rename button for the second Operations Optimum Operating Window file to rename it to {string}',
+  async ({ operationsOptimumPage: { files } }, newName: string) => {
+    await files.beginRename(newName);
+  },
+);
+
+Then(
+  'the Operations Optimum Operating Window file is renamed to {string}',
+  async ({ operationsOptimumPage: { files } }, newName: string) => {
+    await files.verifyRenamed(newName);
+  },
+);
+
 Then(
   'the user uploads an Operations Optimum Operating Window file to Schematic',
   async ({ operationsOptimumPage: { files } }) => {

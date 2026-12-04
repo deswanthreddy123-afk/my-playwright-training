@@ -32,6 +32,20 @@ Then('the user uploads a second file to Targets Sizing', async ({ targetsSizingP
   await targetsSizingPage.uploadSecond();
 });
 
+When(
+  'the user clicks the Rename button for the second Targets Sizing file to rename it to {string}',
+  async ({ targetsSizingPage }, newName: string) => {
+    await targetsSizingPage.beginRename(newName);
+  },
+);
+
+Then(
+  'the Targets Sizing file is renamed to {string}',
+  async ({ targetsSizingPage }, newName: string) => {
+    await targetsSizingPage.verifyRenamed(newName);
+  },
+);
+
 Then('the user uploads a Targets Sizing file to Schematic', async ({ targetsSizingPage }) => {
   await targetsSizingPage.uploadToSchematic();
 });

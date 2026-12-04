@@ -60,6 +60,20 @@ Then(
   },
 );
 
+When(
+  'the user clicks the Rename button for the second Subsurface Advanced Processing Interpretation file to rename it to {string}',
+  async ({ subsurfaceAdvancedProcessingPage }, newName: string) => {
+    await subsurfaceAdvancedProcessingPage.beginRename(newName);
+  },
+);
+
+Then(
+  'the Subsurface Advanced Processing Interpretation file is renamed to {string}',
+  async ({ subsurfaceAdvancedProcessingPage }, newName: string) => {
+    await subsurfaceAdvancedProcessingPage.verifyRenamed(newName);
+  },
+);
+
 Then(
   'the user uploads a Subsurface Advanced Processing Interpretation file to Schematic',
   async ({ subsurfaceAdvancedProcessingPage }) => {

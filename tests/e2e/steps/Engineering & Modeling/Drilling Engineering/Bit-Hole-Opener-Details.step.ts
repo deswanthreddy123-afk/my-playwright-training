@@ -57,6 +57,20 @@ Then(
   },
 );
 
+When(
+  'the user clicks the Rename button for the second file in the {string} Bit & Hole Opener section to rename it to {string}',
+  async ({ bitHoleOpenerPage }, section: string, newName: string) => {
+    await bitHoleOpenerPage.section(section).beginRename(newName);
+  },
+);
+
+Then(
+  'the {string} Bit & Hole Opener section shows the file renamed to {string}',
+  async ({ bitHoleOpenerPage }, section: string, newName: string) => {
+    await bitHoleOpenerPage.section(section).verifyRenamed(newName);
+  },
+);
+
 Then(
   'the user uploads a file to Schematic from the {string} Bit & Hole Opener section',
   async ({ bitHoleOpenerPage }, section: string) => {

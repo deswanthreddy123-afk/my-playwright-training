@@ -163,12 +163,13 @@ page object, overriding only the page it opens, and its step phrases include
 tag because three features share this file name. Like the others it leaves the
 Kannada text in both editors and moves the section to In Progress.
 
-`Engineering & Modeling/Operations/` also holds eight file-management features,
-one per section, each running the nine 3D Plot scenarios in that section of the
-Operations page's `6.250 (in) Section` tab (72 tests; each section has one
+`Engineering & Modeling/Operations/` also holds nine file-management features,
+one per section, each running the nine 3D Plot scenarios and the rename scenario in that
+section of the Operations page's `6.250 (in) Section` tab (90 tests; each section has one
 uploader): `Lessons-Learned-from-Offsets`, `Best-Practice-Considered`,
 `Recorded-Deliverables`, `Real-Time-Deliverables`, `Final-Customer-Deliverables`,
-`Communication-Protocol`, `Customer-File-Naming` and `Logging-Procedures`. Each has its
+`Communication-Protocol`, `Customer-File-Naming`, `Logging-Procedures` and `Appendix`.
+Each has its
 own step file (literal step phrases for that section, so the Cucumber extension can match
 them) and its own page
 file (for example `recorded-deliverables.page.ts`), all built on
@@ -177,6 +178,56 @@ file (for example `recorded-deliverables.page.ts`), all built on
 Each feature has its own tag, such as `@operations-recorded-deliverables`. They use
 `testdata/Testing.jpg` and leave it in the section's uploader. The Copy buttons,
 the Import / Editor toggle and Mark as Completed (where present) are not touched.
+
+Every file-uploader feature (Trajectory, Offset Well Analysis, Drilling Engineering,
+Subsurface and Operations, 38 uploader sections) ends with a `Rename ... file` scenario.
+It uploads `Testing-second.jpg` if needed, clicks its pencil (Rename) button, types
+`TESTING DEMO` in the Rename File dialog, clicks Save and checks that the row now reads
+`TESTING DEMO.jpg` (the dialog shows the name without its extension, which the app
+keeps). The logic is `beginRename` and `verifyRenamed` in `trajectory-file-panel.page.ts`;
+the two dialog steps are shared in `tests/e2e/steps/File-Rename.step.ts` and
+`src/pages/rename-file-dialog.ts`, and each feature's step file has its own step that
+opens the rename and one that checks the result. A `TESTING DEMO.jpg` left by an earlier
+run is deleted first, and the renamed file stays in the uploader. The TC Plot scenario
+renames to `TESTING DEMO TC`, because Ladder Plot and TC Plot share one file list on the
+server and the app rejects a duplicate name (HTTP 409). Run them all with
+`--grep "Rename.an?.[A-Z0-9].*file"`.
+
+`Engineering & Modeling/SDL/` holds six file-management features, one per section of the
+SDL page: `Logging-Requirement`, `Logging-Procedures`, `Rig-Survey`,
+`Equipment-Configurations`, `Communications-Protocol` and `Radiation-Compliance`. Each
+runs the nine 3D Plot scenarios plus the rename scenario (60 tests, tags such as
+`@sdl-rig-survey`). The SDL page has no hole-section tabs, so each panel is found by its
+title (`sdl-file-panel.page.ts`; `sdl-file-panels.page.ts` hands out the page for a
+section name), and every feature has its own step and page file. The panels are
+already marked Completed and hold a file of their own; the scenarios only touch
+`Testing.jpg`, `Testing-second.jpg` and the renamed file, and never the Mark as Completed
+toggle. The feature title, steps and tags use "SDL" so they never clash with Operations
+"Logging Procedures".
+
+`Well Details/Basis-of-Design.feature` (`@basis-of-design`, 10 tests) runs the same nine file scenarios and
+the rename scenario on the Basis of Design panel of the Well Details page. The panel only accepts PDFs, so
+`basis-of-design.page.ts` uploads `C:\Users\Deswanth.Reddy\Downloads\VRental-receipt-VR-107-98.pdf` (this
+path is used by this panel only; every other panel still uses `testdata/Testing.jpg`) and uploads the same
+PDF as `VRental-receipt-second.pdf` for the second-file and rename scenarios. The base class
+`trajectory-file-panel.page.ts` gets the file name, second name and MIME type from the overridable
+`uploadName`, `secondUploadName` and `uploadMimeType`. The two PDFs already in the panel are not touched;
+the renamed file is `TESTING DEMO.pdf`. The panel is already marked Completed, and the scenarios never
+touch that toggle.
+
+`Document Library/File-Repository.feature` (`@file-repository`, 13 tests) runs the same nine
+file scenarios, the rename scenario, a `Reject` scenario (row Select menu > Reject, which saves straight
+away and turns the file's Document Verification to Rejected), a `Mark Verified` scenario on an untagged
+file (the app shows the error "A tag must be assigned before marking as verified." and the status is unchanged)
+and a scenario that uploads a fresh `Testing.jpg`, picks the `Anti-Collision` tag in the row's tag dropdown and
+chooses Mark Verified (the file becomes Verified) on the File Repository panel of the Document Library
+page. That panel is a table, not a card list, so `file-repository.page.ts` overrides the
+row locator, the "file is saved" check (a row appears; there is no "Completed" status), the
+delete confirmation wording (No / Yes instead of Cancel / Delete) and the rename: the row's
+Select menu > Edit turns the name into an input, and the new name is saved when the field
+loses focus. The panel is already open when the page loads. The page's existing files are
+not touched, but uploading moves the section from Completed to In Progress. The renamed
+`TESTING DEMO.jpg` stays in the table, and is deleted first on the next run.
 
 `Engineering & Modeling/Operations/Optimum-Operating-Window.feature` runs the
 Drilling Engineering Optimum Operating Window scenarios on the Operations page,
@@ -187,6 +238,12 @@ nine 3D Plot file scenarios). It reuses the Drilling Engineering page object and
 only changes the page it opens, with step phrases that include "Operations".
 Run it by `@operations-optimum-operating-window`. It overwrites the table values
 and moves the section to In Progress, and leaves `Testing.jpg` in the uploader.
+`Engineering & Modeling/Operations/Bridging-Verification.feature` (`@operations-bridging-verification`)
+edits the rows of the Bridging Verification table in the `6.250 (in) Section` tab: the pencil
+button opens an "Edit Verification" drawer where it picks Verified Yes/No, types the
+signature `Sensor` and clicks Save. One scenario edits the first row; the other fills all
+five rows (Yes, Yes, No, Yes, Yes, matching the screenshot) and checks the table. It
+overwrites the saved answers and moves the section to In Progress.
 `Engineering & Modeling/Subsurface/Well-Targets-Subsurface-Summary.feature`,
 `Lessons-Learned-from-Offsets.feature` and `Best-Practice-Considered.feature`
 run the nine 3D Plot file scenarios in those sections of the Subsurface page's

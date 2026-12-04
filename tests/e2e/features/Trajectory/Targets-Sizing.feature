@@ -46,3 +46,10 @@ Feature: Targets Sizing file management
   Scenario: Overwrite a Targets Sizing file
     When the user attempts to overwrite the Targets Sizing file
     Then the user overwrites the Targets Sizing file
+
+  @targets-sizing
+  Scenario: Rename a Targets Sizing file
+    When the user clicks the Rename button for the second Targets Sizing file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Targets Sizing file is renamed to "TESTING DEMO"

@@ -46,3 +46,10 @@ Feature: Directional Plot file management
   Scenario: Overwrite a Directional Plot file
     When the user attempts to overwrite the Directional Plot file
     Then the user overwrites the Directional Plot file
+
+  @directional-plot
+  Scenario: Rename a Directional Plot file
+    When the user clicks the Rename button for the second Directional Plot file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Directional Plot file is renamed to "TESTING DEMO"

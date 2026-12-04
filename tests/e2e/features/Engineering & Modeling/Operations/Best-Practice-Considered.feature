@@ -50,3 +50,10 @@ Feature: Operations Best Practice Considered file management
   Scenario: Overwrite a Best Practice Considered file
     When the user attempts to overwrite the file in the "Best Practice Considered" Operations section
     Then the user overwrites the file in the "Best Practice Considered" Operations section
+
+  @operations-best-practice
+  Scenario: Rename a Best Practice Considered file
+    When the user clicks the Rename button for the second file in the "Best Practice Considered" Operations section to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the "Best Practice Considered" Operations section shows the file renamed to "TESTING DEMO"

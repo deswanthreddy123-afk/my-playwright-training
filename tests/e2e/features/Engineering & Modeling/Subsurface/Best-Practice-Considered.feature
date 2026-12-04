@@ -50,3 +50,10 @@ Feature: Subsurface Best Practice Considered file management
   Scenario: Overwrite a Best Practice Considered file
     When the user attempts to overwrite the Subsurface Best Practice Considered file
     Then the user overwrites the Subsurface Best Practice Considered file
+
+  @subsurface-best-practice
+  Scenario: Rename a Best Practice Considered file
+    When the user clicks the Rename button for the second Subsurface Best Practice Considered file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Subsurface Best Practice Considered file is renamed to "TESTING DEMO"

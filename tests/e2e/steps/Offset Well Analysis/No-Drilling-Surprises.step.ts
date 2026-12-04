@@ -47,6 +47,20 @@ Then(
   },
 );
 
+When(
+  'the user clicks the Rename button for the second No Drilling Surprises file to rename it to {string}',
+  async ({ noDrillingSurprisesPage }, newName: string) => {
+    await noDrillingSurprisesPage.beginRename(newName);
+  },
+);
+
+Then(
+  'the No Drilling Surprises file is renamed to {string}',
+  async ({ noDrillingSurprisesPage }, newName: string) => {
+    await noDrillingSurprisesPage.verifyRenamed(newName);
+  },
+);
+
 Then(
   'the user uploads a No Drilling Surprises file to Schematic',
   async ({ noDrillingSurprisesPage }) => {

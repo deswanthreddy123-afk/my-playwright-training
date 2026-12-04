@@ -53,6 +53,13 @@ Feature: Bit & Hole Opener Details file management
       When the user attempts to overwrite the file in the "Bit Details" Bit & Hole Opener section
       Then the user overwrites the file in the "Bit Details" Bit & Hole Opener section
 
+    @bit-hole-opener @bit-details
+    Scenario: Rename a Bit Details file
+      When the user clicks the Rename button for the second file in the "Bit Details" Bit & Hole Opener section to rename it to "TESTING DEMO"
+      And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+      And the user clicks Save in the Rename File dialog
+      Then the "Bit Details" Bit & Hole Opener section shows the file renamed to "TESTING DEMO"
+
   Rule: Offset Bit Run
 
     @bit-hole-opener @offset-bit-run
@@ -93,6 +100,13 @@ Feature: Bit & Hole Opener Details file management
     Scenario: Overwrite an Offset Bit Run file
       When the user attempts to overwrite the file in the "Offset Bit Run" Bit & Hole Opener section
       Then the user overwrites the file in the "Offset Bit Run" Bit & Hole Opener section
+
+    @bit-hole-opener @offset-bit-run
+    Scenario: Rename an Offset Bit Run file
+      When the user clicks the Rename button for the second file in the "Offset Bit Run" Bit & Hole Opener section to rename it to "TESTING DEMO"
+      And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+      And the user clicks Save in the Rename File dialog
+      Then the "Offset Bit Run" Bit & Hole Opener section shows the file renamed to "TESTING DEMO"
 
   Rule: Sparta Summary
 
@@ -135,6 +149,13 @@ Feature: Bit & Hole Opener Details file management
       When the user attempts to overwrite the file in the "Sparta Summary" Bit & Hole Opener section
       Then the user overwrites the file in the "Sparta Summary" Bit & Hole Opener section
 
+    @bit-hole-opener @sparta-summary
+    Scenario: Rename a Sparta Summary file
+      When the user clicks the Rename button for the second file in the "Sparta Summary" Bit & Hole Opener section to rename it to "TESTING DEMO"
+      And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+      And the user clicks Save in the Rename File dialog
+      Then the "Sparta Summary" Bit & Hole Opener section shows the file renamed to "TESTING DEMO"
+
   Rule: Reamer Design
 
     @bit-hole-opener @reamer-design
@@ -175,3 +196,10 @@ Feature: Bit & Hole Opener Details file management
     Scenario: Overwrite a Reamer Design file
       When the user attempts to overwrite the file in the "Reamer Design" Bit & Hole Opener section
       Then the user overwrites the file in the "Reamer Design" Bit & Hole Opener section
+
+    @bit-hole-opener @reamer-design
+    Scenario: Rename a Reamer Design file
+      When the user clicks the Rename button for the second file in the "Reamer Design" Bit & Hole Opener section to rename it to "TESTING DEMO"
+      And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+      And the user clicks Save in the Rename File dialog
+      Then the "Reamer Design" Bit & Hole Opener section shows the file renamed to "TESTING DEMO"

@@ -35,6 +35,17 @@ Then('the user uploads a second file to Well Plan & Consideration', async ({ wel
   await wellPlanPage.uploadSecond();
 });
 
+When(
+  'the user clicks the Rename button for the second Well Plan file to rename it to {string}',
+  async ({ wellPlanPage }, newName: string) => {
+    await wellPlanPage.beginRename(newName);
+  },
+);
+
+Then('the Well Plan file is renamed to {string}', async ({ wellPlanPage }, newName: string) => {
+  await wellPlanPage.verifyRenamed(newName);
+});
+
 Then('the user uploads a Well Plan file to Schematic', async ({ wellPlanPage }) => {
   await wellPlanPage.uploadToSchematic();
 });

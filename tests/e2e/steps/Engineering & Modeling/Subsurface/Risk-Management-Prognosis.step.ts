@@ -1,6 +1,9 @@
 import { createBdd } from 'playwright-bdd';
 import { test } from '../../../../../src/fixtures/bdd-fixtures';
-import type { RpcName, SolutionName } from '../../../../../src/pages/Engineering & Modeling/Drilling Engineering/risk-management-prognosis.page';
+import type {
+  RpcName,
+  SolutionName,
+} from '../../../../../src/pages/Engineering & Modeling/Drilling Engineering/risk-management-prognosis.page';
 
 const { Given, When, Then } = createBdd(test);
 

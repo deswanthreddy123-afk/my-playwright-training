@@ -50,3 +50,10 @@ Feature: Subsurface Advanced Processing/Interpretation file management
   Scenario: Overwrite an Advanced Processing/Interpretation file
     When the user attempts to overwrite the Subsurface Advanced Processing Interpretation file
     Then the user overwrites the Subsurface Advanced Processing Interpretation file
+
+  @subsurface-advanced-processing
+  Scenario: Rename an Advanced Processing/Interpretation file
+    When the user clicks the Rename button for the second Subsurface Advanced Processing Interpretation file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Subsurface Advanced Processing Interpretation file is renamed to "TESTING DEMO"

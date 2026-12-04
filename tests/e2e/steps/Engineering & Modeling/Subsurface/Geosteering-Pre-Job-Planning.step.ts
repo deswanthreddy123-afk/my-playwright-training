@@ -60,6 +60,20 @@ Then(
   },
 );
 
+When(
+  'the user clicks the Rename button for the second Subsurface Geosteering Pre-Job Planning file to rename it to {string}',
+  async ({ subsurfaceGeosteeringPage }, newName: string) => {
+    await subsurfaceGeosteeringPage.beginRename(newName);
+  },
+);
+
+Then(
+  'the Subsurface Geosteering Pre-Job Planning file is renamed to {string}',
+  async ({ subsurfaceGeosteeringPage }, newName: string) => {
+    await subsurfaceGeosteeringPage.verifyRenamed(newName);
+  },
+);
+
 Then(
   'the user uploads a Subsurface Geosteering Pre-Job Planning file to Schematic',
   async ({ subsurfaceGeosteeringPage }) => {

@@ -50,3 +50,10 @@ Feature: Appendix file management
   Scenario: Overwrite an Appendix file
     When the user attempts to overwrite the Appendix file
     Then the user overwrites the Appendix file
+
+  @appendix
+  Scenario: Rename an Appendix file
+    When the user clicks the Rename button for the second Appendix file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Appendix file is renamed to "TESTING DEMO"

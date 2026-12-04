@@ -46,3 +46,10 @@ Feature: Well Details file management
   Scenario: Overwrite an existing file
     When the user attempts to overwrite the Well Details file
     Then the user overwrites the file
+
+  @well-details
+  Scenario: Rename a Well Details file
+    When the user clicks the Rename button for the second Well Details file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Well Details file is renamed to "TESTING DEMO"

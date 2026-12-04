@@ -52,6 +52,13 @@ Feature: BHA file management
       When the user attempts to overwrite the file in the "BHA Tally" BHA section
       Then the user overwrites the file in the "BHA Tally" BHA section
 
+    @bha @bha-tally
+    Scenario: Rename a BHA Tally file
+      When the user clicks the Rename button for the second file in the "BHA Tally" BHA section to rename it to "TESTING DEMO"
+      And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+      And the user clicks Save in the Rename File dialog
+      Then the "BHA Tally" BHA section shows the file renamed to "TESTING DEMO"
+
   Rule: Steering Requirements
 
     @bha @steering-requirements
@@ -93,6 +100,13 @@ Feature: BHA file management
       When the user attempts to overwrite the file in the "Steering Requirements" BHA section
       Then the user overwrites the file in the "Steering Requirements" BHA section
 
+    @bha @steering-requirements
+    Scenario: Rename a Steering Requirements file
+      When the user clicks the Rename button for the second file in the "Steering Requirements" BHA section to rename it to "TESTING DEMO"
+      And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+      And the user clicks Save in the Rename File dialog
+      Then the "Steering Requirements" BHA section shows the file renamed to "TESTING DEMO"
+
   Rule: BHA Modeling
 
     @bha @bha-modeling
@@ -133,3 +147,10 @@ Feature: BHA file management
     Scenario: Overwrite a BHA Modeling file
       When the user attempts to overwrite the file in the "BHA Modeling" BHA section
       Then the user overwrites the file in the "BHA Modeling" BHA section
+
+    @bha @bha-modeling
+    Scenario: Rename a BHA Modeling file
+      When the user clicks the Rename button for the second file in the "BHA Modeling" BHA section to rename it to "TESTING DEMO"
+      And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+      And the user clicks Save in the Rename File dialog
+      Then the "BHA Modeling" BHA section shows the file renamed to "TESTING DEMO"

@@ -51,6 +51,20 @@ Then(
   },
 );
 
+When(
+  'the user clicks the Rename button for the second file in the {string} BHA section to rename it to {string}',
+  async ({ bhaPage }, section: string, newName: string) => {
+    await bhaPage.section(section).beginRename(newName);
+  },
+);
+
+Then(
+  'the {string} BHA section shows the file renamed to {string}',
+  async ({ bhaPage }, section: string, newName: string) => {
+    await bhaPage.section(section).verifyRenamed(newName);
+  },
+);
+
 Then(
   'the user uploads a file to Schematic from the {string} BHA section',
   async ({ bhaPage }, section: string) => {

@@ -30,12 +30,9 @@ When('the user uploads a file to Whipstock Overview', async ({ whipstockOverview
   await whipstockOverviewPage.upload();
 });
 
-Then(
-  'the user cancels the Whipstock Overview delete action',
-  async ({ whipstockOverviewPage }) => {
-    await whipstockOverviewPage.cancelDelete();
-  },
-);
+Then('the user cancels the Whipstock Overview delete action', async ({ whipstockOverviewPage }) => {
+  await whipstockOverviewPage.cancelDelete();
+});
 
 Then(
   'the user confirms the Whipstock Overview delete action',
@@ -44,10 +41,21 @@ Then(
   },
 );
 
+Then('the user uploads a second file to Whipstock Overview', async ({ whipstockOverviewPage }) => {
+  await whipstockOverviewPage.uploadSecond();
+});
+
+When(
+  'the user clicks the Rename button for the second Whipstock Overview file to rename it to {string}',
+  async ({ whipstockOverviewPage }, newName: string) => {
+    await whipstockOverviewPage.beginRename(newName);
+  },
+);
+
 Then(
-  'the user uploads a second file to Whipstock Overview',
-  async ({ whipstockOverviewPage }) => {
-    await whipstockOverviewPage.uploadSecond();
+  'the Whipstock Overview file is renamed to {string}',
+  async ({ whipstockOverviewPage }, newName: string) => {
+    await whipstockOverviewPage.verifyRenamed(newName);
   },
 );
 

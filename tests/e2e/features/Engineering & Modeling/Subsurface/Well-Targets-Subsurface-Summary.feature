@@ -50,3 +50,10 @@ Feature: Subsurface Well Targets Subsurface Summary file management
   Scenario: Overwrite a Well Targets Subsurface Summary file
     When the user attempts to overwrite the Subsurface Well Targets Subsurface Summary file
     Then the user overwrites the Subsurface Well Targets Subsurface Summary file
+
+  @subsurface-well-targets
+  Scenario: Rename a Well Targets Subsurface Summary file
+    When the user clicks the Rename button for the second Subsurface Well Targets Subsurface Summary file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the Subsurface Well Targets Subsurface Summary file is renamed to "TESTING DEMO"

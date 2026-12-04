@@ -32,6 +32,17 @@ Then('the user uploads a second file to 3D Plot', async ({ threeDPlotPage }) => 
   await threeDPlotPage.uploadSecond();
 });
 
+When(
+  'the user clicks the Rename button for the second 3D Plot file to rename it to {string}',
+  async ({ threeDPlotPage }, newName: string) => {
+    await threeDPlotPage.beginRename(newName);
+  },
+);
+
+Then('the 3D Plot file is renamed to {string}', async ({ threeDPlotPage }, newName: string) => {
+  await threeDPlotPage.verifyRenamed(newName);
+});
+
 Then('the user uploads a 3D Plot file to Schematic', async ({ threeDPlotPage }) => {
   await threeDPlotPage.uploadToSchematic();
 });

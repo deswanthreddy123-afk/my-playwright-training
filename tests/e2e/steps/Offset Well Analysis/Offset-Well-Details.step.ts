@@ -23,17 +23,37 @@ When('the user uploads a file to Offset Well Details', async ({ offsetWellDetail
   await offsetWellDetailsPage.upload();
 });
 
-Then('the user cancels the Offset Well Details delete action', async ({ offsetWellDetailsPage }) => {
-  await offsetWellDetailsPage.cancelDelete();
-});
+Then(
+  'the user cancels the Offset Well Details delete action',
+  async ({ offsetWellDetailsPage }) => {
+    await offsetWellDetailsPage.cancelDelete();
+  },
+);
 
-Then('the user confirms the Offset Well Details delete action', async ({ offsetWellDetailsPage }) => {
-  await offsetWellDetailsPage.confirmDelete();
-});
+Then(
+  'the user confirms the Offset Well Details delete action',
+  async ({ offsetWellDetailsPage }) => {
+    await offsetWellDetailsPage.confirmDelete();
+  },
+);
 
 Then('the user uploads a second file to Offset Well Details', async ({ offsetWellDetailsPage }) => {
   await offsetWellDetailsPage.uploadSecond();
 });
+
+When(
+  'the user clicks the Rename button for the second Offset Well Details file to rename it to {string}',
+  async ({ offsetWellDetailsPage }, newName: string) => {
+    await offsetWellDetailsPage.beginRename(newName);
+  },
+);
+
+Then(
+  'the Offset Well Details file is renamed to {string}',
+  async ({ offsetWellDetailsPage }, newName: string) => {
+    await offsetWellDetailsPage.verifyRenamed(newName);
+  },
+);
 
 Then(
   'the user uploads an Offset Well Details file to Schematic',

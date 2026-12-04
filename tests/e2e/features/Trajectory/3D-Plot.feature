@@ -46,3 +46,10 @@ Feature: 3D Plot file management
   Scenario: Overwrite a 3D Plot file
     When the user attempts to overwrite the 3D Plot file
     Then the user overwrites the 3D Plot file
+
+  @3d-plot
+  Scenario: Rename a 3D Plot file
+    When the user clicks the Rename button for the second 3D Plot file to rename it to "TESTING DEMO"
+    And the user changes the file name to "TESTING DEMO" in the Rename File dialog
+    And the user clicks Save in the Rename File dialog
+    Then the 3D Plot file is renamed to "TESTING DEMO"

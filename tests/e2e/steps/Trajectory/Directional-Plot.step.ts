@@ -35,6 +35,20 @@ Then('the user uploads a second file to Directional Plot', async ({ directionalP
   await directionalPlotPage.uploadSecond();
 });
 
+When(
+  'the user clicks the Rename button for the second Directional Plot file to rename it to {string}',
+  async ({ directionalPlotPage }, newName: string) => {
+    await directionalPlotPage.beginRename(newName);
+  },
+);
+
+Then(
+  'the Directional Plot file is renamed to {string}',
+  async ({ directionalPlotPage }, newName: string) => {
+    await directionalPlotPage.verifyRenamed(newName);
+  },
+);
+
 Then('the user uploads a Directional Plot file to Schematic', async ({ directionalPlotPage }) => {
   await directionalPlotPage.uploadToSchematic();
 });
