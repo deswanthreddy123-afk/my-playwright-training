@@ -42,6 +42,7 @@ import { BridgingVerificationPage } from '../pages/Engineering & Modeling/Operat
 import { SdlFilePanelsPage } from '../pages/Engineering & Modeling/SDL/sdl-file-panels.page';
 import { FileRepositoryPage } from '../pages/Document Library/file-repository.page';
 import { BasisOfDesignPage } from '../pages/Well Details/basis-of-design.page';
+import { MeetingNotesPage } from '../pages/Well Details/meeting-notes.page';
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -89,6 +90,7 @@ type Fixtures = {
   sdlFilesPage: SdlFilePanelsPage;
   fileRepositoryPage: FileRepositoryPage;
   basisOfDesignPage: BasisOfDesignPage;
+  meetingNotesPage: MeetingNotesPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -218,6 +220,9 @@ export const test = base.extend<Fixtures>({
   },
   basisOfDesignPage: async ({ page }, use) => {
     await use(new BasisOfDesignPage(page));
+  },
+  meetingNotesPage: async ({ page }, use) => {
+    await use(new MeetingNotesPage(page));
   },
   surveyingProgramPage: async ({ page }, use) => {
     await use(new SurveyingProgramPage(page));

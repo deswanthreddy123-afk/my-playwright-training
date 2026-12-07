@@ -215,6 +215,15 @@ PDF as `VRental-receipt-second.pdf` for the second-file and rename scenarios. Th
 the renamed file is `TESTING DEMO.pdf`. The panel is already marked Completed, and the scenarios never
 touch that toggle.
 
+`Well Details/Meeting-Notes.feature` (`@meeting-notes`, `@meeting-notes-import`) covers the Meeting Notes
+panel of the Well Details page, which has two sub-sections, Import and Editor, and opens in Editor mode.
+`Rule: Import` runs the same nine file scenarios and the rename scenario (10 tests, `testdata/Testing.jpg`)
+after switching the panel to Import; the Meeting Actions table below the uploader and Mark as Completed are
+not touched. The renamed file is `TESTING DEMO.jpg`. `Rule: Editor` (`@meeting-notes-editor`, 1 test) runs the
+Section Objectives and KPIs scenario on the panel's single rich-text editor: Kannada text is entered, saved by
+clicking out of the editor (the "Meeting Actions" heading is the neutral area), translated, and the saved text
+is checked after reloading the page. Existing text is deleted first.
+
 `Document Library/File-Repository.feature` (`@file-repository`, 13 tests) runs the same nine
 file scenarios, the rename scenario, a `Reject` scenario (row Select menu > Reject, which saves straight
 away and turns the file's Document Verification to Rejected), a `Mark Verified` scenario on an untagged
