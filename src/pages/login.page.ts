@@ -116,7 +116,11 @@ export class LoginPage {
       this.page.locator('.design-name-value'),
       'Expected Deswanth Design, not a duplicate well design',
     ).toHaveText('Deswanth Design', { timeout: 30000 });
-    await expect(this.page).toHaveURL(url.href);
+    // The app may add other parameters (e.g. country) to the address, so check the job id only.
+    await expect
+      .poll(() => new URL(this.page.url()).searchParams.get('job'))
+      .toBe(url.searchParams.get('job'));
+    expect(new URL(this.page.url()).pathname).toBe(url.pathname);
   }
 
   async openOffsetWellAnalysisDrillingEngineering(): Promise<void> {

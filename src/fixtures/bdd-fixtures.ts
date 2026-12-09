@@ -43,6 +43,7 @@ import { SdlFilePanelsPage } from '../pages/Engineering & Modeling/SDL/sdl-file-
 import { FileRepositoryPage } from '../pages/Document Library/file-repository.page';
 import { BasisOfDesignPage } from '../pages/Well Details/basis-of-design.page';
 import { MeetingNotesPage } from '../pages/Well Details/meeting-notes.page';
+import { WellTierRankSurveyPage } from '../pages/Well Details/well-tier-rank-survey.page';
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -91,6 +92,7 @@ type Fixtures = {
   fileRepositoryPage: FileRepositoryPage;
   basisOfDesignPage: BasisOfDesignPage;
   meetingNotesPage: MeetingNotesPage;
+  wellTierRankSurveyPage: WellTierRankSurveyPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -223,6 +225,9 @@ export const test = base.extend<Fixtures>({
   },
   meetingNotesPage: async ({ page }, use) => {
     await use(new MeetingNotesPage(page));
+  },
+  wellTierRankSurveyPage: async ({ page }, use) => {
+    await use(new WellTierRankSurveyPage(page));
   },
   surveyingProgramPage: async ({ page }, use) => {
     await use(new SurveyingProgramPage(page));

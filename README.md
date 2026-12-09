@@ -215,6 +215,13 @@ PDF as `VRental-receipt-second.pdf` for the second-file and rename scenarios. Th
 the renamed file is `TESTING DEMO.pdf`. The panel is already marked Completed, and the scenarios never
 touch that toggle.
 
+`Well Details/Well-Tier-Rank-Survey.feature` (`@well-tier-rank-survey`, 1 test) opens the Well Tier Rank Survey
+panel of the Well Details page, clicks Edit, clicks "No to all" under Halliburton Critical Well Criteria and
+under Drilling Complexity (checking that every row is then No), picks the Service History answers Yes (First Well
+in a Field?), 50-100 (Sperry Drilling NPT Hours) and 0 (Number of TFFs), clicks Save and checks all the answers
+again in view mode. An answer that is already ticked is not clicked again, since that would clear it. The CWR
+Required toggle, Clear and the Reasons for Well Tier Rank editor are not touched. It overwrites the saved survey.
+
 `Well Details/Meeting-Notes.feature` (`@meeting-notes`, `@meeting-notes-import`) covers the Meeting Notes
 panel of the Well Details page, which has two sub-sections, Import and Editor, and opens in Editor mode.
 `Rule: Import` runs the same nine file scenarios and the rename scenario (10 tests, `testdata/Testing.jpg`)

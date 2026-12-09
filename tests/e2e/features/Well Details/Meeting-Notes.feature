@@ -22,7 +22,7 @@ Feature: Well Details Meeting Notes
       Then the user deletes an existing file in the Meeting Notes panel
 
     @meeting-notes @meeting-notes-import
-    Scenario: Upload a file to the Meeting Notes panel
+    Scenario: Upload a file to the Meeting Notes panel`9876
       When the user uploads a file to the Meeting Notes panel
 
     @meeting-notes @meeting-notes-import
