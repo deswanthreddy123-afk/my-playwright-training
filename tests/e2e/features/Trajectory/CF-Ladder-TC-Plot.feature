@@ -9,8 +9,8 @@ Feature: CF Plot / Ladder Plot / TC Plot file management
     And the user expands the CF Plot panel
 
   @cf-plot
-  Scenario: Delete an existing CF Plot file
-    Then the user deletes an existing CF Plot file
+  Scenario: Delete all existing CF Plot files
+    Then the user deletes all existing CF Plot files
 
   @cf-plot
   Scenario: Upload a file to CF Plot
@@ -51,8 +51,8 @@ Feature: CF Plot / Ladder Plot / TC Plot file management
     Then the CF Plot file is renamed to "TESTING DEMO"
 
   @ladder-plot
-  Scenario: Delete an existing Ladder Plot file
-    Then the user deletes an existing Ladder Plot file
+  Scenario: Delete all existing Ladder Plot files
+    Then the user deletes all existing Ladder Plot files
 
   @ladder-plot
   Scenario: Upload a file to Ladder Plot
@@ -93,8 +93,8 @@ Feature: CF Plot / Ladder Plot / TC Plot file management
     Then the Ladder Plot file is renamed to "TESTING DEMO"
 
   @tc-plot
-  Scenario: Delete an existing TC Plot file
-    Then the user deletes an existing TC Plot file
+  Scenario: Delete all existing TC Plot files
+    Then the user deletes all existing TC Plot files
 
   @tc-plot
   Scenario: Upload a file to TC Plot

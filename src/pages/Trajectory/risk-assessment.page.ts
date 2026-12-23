@@ -15,7 +15,10 @@ export class RiskAssessmentPage extends LoginPage {
   private get assessment(): Locator {
     if (!this.selectedWell)
       throw new Error('Select an offset well before answering risk questions.');
-    return this.panel.getByRole('tabpanel', { name: this.selectedWell, exact: true });
+    // Inactive tab panels stay in the page, and duplicate wells share the same name.
+    return this.panel
+      .getByRole('tabpanel', { name: this.selectedWell, exact: true })
+      .and(this.page.locator('[data-p-active="true"]'));
   }
 
   async expandPanel(): Promise<void> {
@@ -25,7 +28,8 @@ export class RiskAssessmentPage extends LoginPage {
   }
 
   async selectWell(well: string): Promise<void> {
-    const tab = this.panel.getByRole('tab', { name: well, exact: true });
+    // Adding the same offset well more than once creates tabs with the same name; use the first.
+    const tab = this.panel.getByRole('tab', { name: well, exact: true }).first();
     await expect(tab).toBeVisible({ timeout: 30000 });
     await tab.click();
     await expect(tab).toHaveAttribute('aria-selected', 'true');

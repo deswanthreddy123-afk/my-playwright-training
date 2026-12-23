@@ -26,11 +26,10 @@ Given(
 );
 
 Then(
-  'the user deletes an existing file in the "Communication Protocol" Operations section',
+  'the user deletes all existing files in the "Communication Protocol" Operations section',
   async ({ operationsFilesPage }) => {
     const panel = operationsFilesPage.section(SECTION);
-    await panel.ensureFile();
-    await panel.deleteFile();
+    await panel.deleteAllFiles();
   },
 );
 

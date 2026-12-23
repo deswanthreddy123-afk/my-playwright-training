@@ -15,9 +15,8 @@ Given('the user expands the Appendix panel', async ({ appendixPage }) => {
   await appendixPage.expandPanel();
 });
 
-Then('the user deletes an existing Appendix file', async ({ appendixPage }) => {
-  await appendixPage.ensureFile();
-  await appendixPage.deleteFile();
+Then('the user deletes all existing Appendix files', async ({ appendixPage }) => {
+  await appendixPage.deleteAllFiles();
 });
 
 When('the user uploads a file to Appendix', async ({ appendixPage }) => {

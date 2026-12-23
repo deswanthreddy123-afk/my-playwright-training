@@ -12,8 +12,8 @@ Feature: Operations Appendix file management
     And the user expands the "Appendix" Operations section panel
 
   @operations-appendix
-  Scenario: Delete an existing Appendix file
-    Then the user deletes an existing file in the "Appendix" Operations section
+  Scenario: Delete all existing Appendix files
+    Then the user deletes all existing files in the "Appendix" Operations section
 
   @operations-appendix
   Scenario: Upload a file to the Appendix panel

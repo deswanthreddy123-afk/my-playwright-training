@@ -12,8 +12,8 @@ Feature: Operations Real Time Deliverables file management
     And the user expands the "Real Time Deliverables" Operations section panel
 
   @operations-real-time-deliverables
-  Scenario: Delete an existing Real Time Deliverables file
-    Then the user deletes an existing file in the "Real Time Deliverables" Operations section
+  Scenario: Delete all existing Real Time Deliverables files
+    Then the user deletes all existing files in the "Real Time Deliverables" Operations section
 
   @operations-real-time-deliverables
   Scenario: Upload a file to the Real Time Deliverables panel

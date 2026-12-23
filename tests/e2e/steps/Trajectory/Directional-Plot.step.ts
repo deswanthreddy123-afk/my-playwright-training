@@ -14,9 +14,8 @@ When('the user expands the Directional Plot panel', async ({ directionalPlotPage
   await directionalPlotPage.expandPanel();
 });
 
-Then('the user deletes an existing Directional Plot file', async ({ directionalPlotPage }) => {
-  await directionalPlotPage.ensureFile();
-  await directionalPlotPage.deleteFile();
+Then('the user deletes all existing Directional Plot files', async ({ directionalPlotPage }) => {
+  await directionalPlotPage.deleteAllFiles();
 });
 
 When('the user uploads a file to Directional Plot', async ({ directionalPlotPage }) => {

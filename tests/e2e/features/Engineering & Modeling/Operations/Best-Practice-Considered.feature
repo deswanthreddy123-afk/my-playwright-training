@@ -13,8 +13,8 @@ Feature: Operations Best Practice Considered file management
     And the user expands the "Best Practice Considered" Operations section panel
 
   @operations-best-practice
-  Scenario: Delete an existing Best Practice Considered file
-    Then the user deletes an existing file in the "Best Practice Considered" Operations section
+  Scenario: Delete all existing Best Practice Considered files
+    Then the user deletes all existing files in the "Best Practice Considered" Operations section
 
   @operations-best-practice
   Scenario: Upload a file to the Best Practice Considered panel

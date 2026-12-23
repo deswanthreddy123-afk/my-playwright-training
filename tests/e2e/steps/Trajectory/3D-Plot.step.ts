@@ -11,9 +11,8 @@ When('the user expands the 3D Plot panel', async ({ threeDPlotPage }) => {
   await threeDPlotPage.expandPanel();
 });
 
-Then('the user deletes an existing 3D Plot file', async ({ threeDPlotPage }) => {
-  await threeDPlotPage.ensureFile();
-  await threeDPlotPage.deleteFile();
+Then('the user deletes all existing 3D Plot files', async ({ threeDPlotPage }) => {
+  await threeDPlotPage.deleteAllFiles();
 });
 
 When('the user uploads a file to 3D Plot', async ({ threeDPlotPage }) => {

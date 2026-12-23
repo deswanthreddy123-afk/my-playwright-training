@@ -11,9 +11,8 @@ When('the user expands the CF Plot panel', async ({ cfPlotPage }) => {
   await cfPlotPage.expandPanel();
 });
 
-Then('the user deletes an existing CF Plot file', async ({ cfPlotPage }) => {
-  await cfPlotPage.ensureFile();
-  await cfPlotPage.deleteFile();
+Then('the user deletes all existing CF Plot files', async ({ cfPlotPage }) => {
+  await cfPlotPage.deleteAllFiles();
 });
 
 When('the user uploads a file to CF Plot', async ({ cfPlotPage }) => {
@@ -59,9 +58,8 @@ Then('the user overwrites the CF Plot file', async ({ cfPlotPage }) => {
   await cfPlotPage.overwrite();
 });
 
-Then('the user deletes an existing Ladder Plot file', async ({ ladderPlotPage }) => {
-  await ladderPlotPage.ensureFile();
-  await ladderPlotPage.deleteFile();
+Then('the user deletes all existing Ladder Plot files', async ({ ladderPlotPage }) => {
+  await ladderPlotPage.deleteAllFiles();
 });
 
 When('the user uploads a file to Ladder Plot', async ({ ladderPlotPage }) => {
@@ -107,9 +105,8 @@ Then('the user overwrites the Ladder Plot file', async ({ ladderPlotPage }) => {
   await ladderPlotPage.overwrite();
 });
 
-Then('the user deletes an existing TC Plot file', async ({ tcPlotPage }) => {
-  await tcPlotPage.ensureFile();
-  await tcPlotPage.deleteFile();
+Then('the user deletes all existing TC Plot files', async ({ tcPlotPage }) => {
+  await tcPlotPage.deleteAllFiles();
 });
 
 When('the user uploads a file to TC Plot', async ({ tcPlotPage }) => {

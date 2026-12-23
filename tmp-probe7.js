@@ -1,0 +1,36 @@
+﻿hromium } = require('@playwright/test');
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ ignoreHTTPSErrors: true, storageState: '.auth/user.json', viewport: { width: 1280, height: 720 } });
+  const page = await context.newPage();
+  const log = [];
+  page.on('request', (r) => { if (r.method() !== 'GET') log.push(`${r.method()} ${new URL(r.url()).pathname} ${(r.postData() || '').slice(0, 1500)}`); });
+  await page.goto('https://test.sperrydigital.ienergy.halliburton.com/digital-design-of-service/trajectory?job=96c025a7-5fe0-4827-a331-6c16ffde7ae0', { waitUntil: 'domcontentloaded' });
+  const panel = page.locator('digital-dos-panel-wrapper').filter({ has: page.locator('.panel-title').filter({ hasText: /^\s*Survey Program\s*$/ }) });
+  await panel.getByLabel('Expand panel').click({ timeout: 90000 });
+  await panel.getByRole('tab', { name: '0.240 (in) Section', exact: true }).click();
+  const field = panel.getByRole('tabpanel').locator('.form-field').filter({ has: page.locator('.field-label').filter({ hasText: /^\s*Survey Tool \/ Supplier\s*$/ }) });
+  const editor = field.locator('.ql-editor');
+  await editor.waitFor();
+  console.log('existing text:', JSON.stringify(await editor.innerText()));
+  log.length = 0;
+  await editor.click();
+  await page.waitForTimeout(1500);
+  await editor.fill('abc');
+  console.log('after fill, text:', JSON.stringify(await editor.innerText()));
+  await field.locator('.field-label').click({ position: { x: 2, y: 2 } });
+  await page.waitForTimeout(5000);
+  console.log('after blur, text:', JSON.stringify(await editor.innerText()));
+  console.log('non-GET requests:\n' + log.join('\n'));
+  log.length = 0;
+  await editor.click();
+  await page.waitForTimeout(1500);
+  await editor.fill('');
+  await field.locator('.field-label').click({ position: { x: 2, y: 2 } });
+  await page.waitForTimeout(5000);
+  console.log('after clearing, text:', JSON.stringify(await editor.innerText()));
+  console.log('clear requests:\n' + log.join('\n'));
+  await page.screenshot({ path: 'C:/Projects/probe-sv.png' });
+  await browser.close();
+})().catch((e) => { console.error(e.message); process.exit(1); });
+

@@ -13,8 +13,8 @@ Feature: Operations Lessons Learned from Offsets file management
     And the user expands the "Lessons Learned from Offsets" Operations section panel
 
   @operations-lessons-learned
-  Scenario: Delete an existing Lessons Learned from Offsets file
-    Then the user deletes an existing file in the "Lessons Learned from Offsets" Operations section
+  Scenario: Delete all existing Lessons Learned from Offsets files
+    Then the user deletes all existing files in the "Lessons Learned from Offsets" Operations section
 
   @operations-lessons-learned
   Scenario: Upload a file to the Lessons Learned from Offsets panel

@@ -13,8 +13,8 @@ Feature: Subsurface Well Targets Subsurface Summary file management
     And the user expands the Subsurface Well Targets Subsurface Summary panel
 
   @subsurface-well-targets
-  Scenario: Delete an existing Well Targets Subsurface Summary file
-    Then the user deletes an existing Subsurface Well Targets Subsurface Summary file
+  Scenario: Delete all existing Well Targets Subsurface Summary files
+    Then the user deletes all existing Subsurface Well Targets Subsurface Summary files
 
   @subsurface-well-targets
   Scenario: Upload a file to the Well Targets Subsurface Summary panel

@@ -18,3 +18,19 @@ Feature: Well Planning Checklist component selections
     Then all three role headers and 27 Anti-Collision Analysis checkboxes should be selected without changing sign-offs
     When the user saves the Well Planning Checklist if there are changes
     Then the saved checklist should retain 103 component checks and 27 Anti-Collision checks after reload
+
+  @well-planning-checklist
+  Scenario: Clear existing checks then check every checkbox one by one
+    When the user starts editing the Well Planning Checklist
+    And the user opens the Wellplan Components tab
+    And the user unchecks any checked Wellplan Components checkboxes
+    Then no Wellplan Components checkboxes should be selected
+    When the user checks all Wellplan Components checkboxes one by one
+    Then all four role headers and 103 Wellplan Components checkboxes should be selected without changing sign-offs
+    When the user opens the Anti-Collision Analysis checklist tab
+    And the user unchecks any checked Anti-Collision Analysis checkboxes
+    Then no Anti-Collision Analysis checkboxes should be selected
+    When the user checks all Anti-Collision Analysis checkboxes one by one
+    Then all three role headers and 27 Anti-Collision Analysis checkboxes should be selected without changing sign-offs
+    When the user saves the Well Planning Checklist if there are changes
+    Then the saved checklist should retain 103 component checks and 27 Anti-Collision checks after reload

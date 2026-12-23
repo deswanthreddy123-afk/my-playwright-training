@@ -55,9 +55,8 @@ When('the user expands the Well Details panel', async ({ wellDetailsPage }) => {
   await wellDetailsPage.expandPanel();
 });
 
-Then('the user deletes an existing file', async ({ wellDetailsPage }) => {
-  await wellDetailsPage.ensureFile();
-  await wellDetailsPage.deleteFile();
+Then('the user deletes all existing files', async ({ wellDetailsPage }) => {
+  await wellDetailsPage.deleteAllFiles();
 });
 
 When('the user uploads a file', async ({ wellDetailsPage }) => {

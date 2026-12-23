@@ -11,9 +11,8 @@ When('the user expands the Targets Sizing panel', async ({ targetsSizingPage }) 
   await targetsSizingPage.expandPanel();
 });
 
-Then('the user deletes an existing file from Targets Sizing', async ({ targetsSizingPage }) => {
-  await targetsSizingPage.ensureFile();
-  await targetsSizingPage.deleteFile();
+Then('the user deletes all existing files from Targets Sizing', async ({ targetsSizingPage }) => {
+  await targetsSizingPage.deleteAllFiles();
 });
 
 When('the user uploads a file to Targets Sizing', async ({ targetsSizingPage }) => {

@@ -12,8 +12,8 @@ Feature: Operations Customer File Naming file management
     And the user expands the "Customer File Naming" Operations section panel
 
   @operations-customer-file-naming
-  Scenario: Delete an existing Customer File Naming file
-    Then the user deletes an existing file in the "Customer File Naming" Operations section
+  Scenario: Delete all existing Customer File Naming files
+    Then the user deletes all existing files in the "Customer File Naming" Operations section
 
   @operations-customer-file-naming
   Scenario: Upload a file to the Customer File Naming panel

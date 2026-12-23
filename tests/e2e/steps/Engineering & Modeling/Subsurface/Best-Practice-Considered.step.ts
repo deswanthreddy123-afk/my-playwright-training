@@ -25,10 +25,9 @@ Given(
 );
 
 Then(
-  'the user deletes an existing Subsurface Best Practice Considered file',
+  'the user deletes all existing Subsurface Best Practice Considered files',
   async ({ subsurfaceBestPracticePage }) => {
-    await subsurfaceBestPracticePage.ensureFile();
-    await subsurfaceBestPracticePage.deleteFile();
+    await subsurfaceBestPracticePage.deleteAllFiles();
   },
 );
 

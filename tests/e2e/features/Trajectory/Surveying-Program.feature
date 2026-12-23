@@ -1,7 +1,7 @@
 Feature: Surveying Program text editors
 
   # Well: Deswanth Well / Deswanth Wellbore / Deswanth Design
-  # Section: Survey Program panel on the Trajectory page, 6.250 (in) Section tab.
+  # Section: Survey Program panel on the Trajectory page, 0.240 (in) Section tab.
   #          Its Surveying Program part has two editors: Survey Tool / Supplier and
   #          Frequency / Comments. (The Operations page only shows them read-only.)
   # Existing text in an editor is deleted (and that deletion saved) before the new text is entered.
@@ -11,7 +11,7 @@ Feature: Surveying Program text editors
   Background:
     Given the user opens the Deswanth Design for Surveying Program
     And the user expands the Surveying Program panel
-    And the user selects the "6.250 (in) Section" tab for Surveying Program
+    And the user selects the "0.240 (in) Section" tab for Surveying Program
 
   @surveying-program
   Scenario: Enter the Kannada text in both Surveying Program editors, save both and translate them

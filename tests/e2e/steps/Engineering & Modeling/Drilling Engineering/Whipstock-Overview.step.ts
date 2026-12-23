@@ -21,9 +21,8 @@ Given('the user expands the Whipstock Overview panel', async ({ whipstockOvervie
   await whipstockOverviewPage.expandPanel();
 });
 
-Then('the user deletes an existing Whipstock Overview file', async ({ whipstockOverviewPage }) => {
-  await whipstockOverviewPage.ensureFile();
-  await whipstockOverviewPage.deleteFile();
+Then('the user deletes all existing Whipstock Overview files', async ({ whipstockOverviewPage }) => {
+  await whipstockOverviewPage.deleteAllFiles();
 });
 
 When('the user uploads a file to Whipstock Overview', async ({ whipstockOverviewPage }) => {

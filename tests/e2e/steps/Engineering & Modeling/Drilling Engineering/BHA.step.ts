@@ -16,10 +16,9 @@ Given('the user expands the BHA panel', async ({ bhaPage }) => {
 });
 
 Then(
-  'the user deletes an existing file in the {string} BHA section',
+  'the user deletes all existing files in the {string} BHA section',
   async ({ bhaPage }, section: string) => {
-    await bhaPage.section(section).ensureFile();
-    await bhaPage.section(section).deleteFile();
+    await bhaPage.section(section).deleteAllFiles();
   },
 );
 

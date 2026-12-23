@@ -172,14 +172,17 @@ export class AntiCollisionOverviewPage extends LoginPage {
     if (!this.addedWellRow || !this.wellDetails) {
       throw new Error('Add the filled well before verifying the summary row.');
     }
-    await expect(this.panel.getByRole('columnheader')).toHaveText([
-      ...this.wellDetails.map(({ field }) => field),
-      'Actions',
-    ]);
+    // The summary also has columns the form does not ask for (e.g. In PTD form), so find each
+    // supplied field by its column name.
+    const headers = (await this.panel.getByRole('columnheader').allInnerTexts()).map((header) =>
+      header.trim(),
+    );
     const cells = this.addedWellRow.getByRole('cell');
-    await expect(cells).toHaveCount(this.wellDetails.length + 1);
-    for (const [index, { value }] of this.wellDetails.entries()) {
-      await expect(cells.nth(index)).toHaveText(value);
+    await expect(cells).toHaveCount(headers.length);
+    for (const { field, value } of this.wellDetails) {
+      const column = headers.indexOf(field);
+      expect(column, `Summary has no "${field}" column`).toBeGreaterThanOrEqual(0);
+      await expect(cells.nth(column)).toHaveText(value);
     }
   }
 }

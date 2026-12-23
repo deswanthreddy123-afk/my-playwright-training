@@ -1,5 +1,11 @@
-﻿import { expect, Locator, Page, test } from '@playwright/test';
+﻿import { expect, Locator, Page, Response, test } from '@playwright/test';
 import { URL } from 'node:url';
+
+// Describes a save that posts the editor HTML (base64 encoded twice) in a named JSON field of its own endpoint.
+export interface FieldSaveRequest {
+  path: string;
+  field: string;
+}
 
 // Rich text editor with Undo/Translate buttons, scoped to a container that holds exactly one editor.
 export class RichTextEditor {
@@ -11,6 +17,8 @@ export class RichTextEditor {
     // Part of the page with no controls, used to take focus out of the editor.
     private readonly emptyArea: Locator,
     private readonly label: string,
+    // Defaults to the shared files endpoint that carries a "TextContent" field.
+    private readonly fieldSave?: FieldSaveRequest,
   ) {}
 
   private get editor(): Locator {
@@ -60,28 +68,41 @@ export class RichTextEditor {
     this.typed = true;
   }
 
+  private isSaveRequest(response: Response): boolean {
+    const request = response.request();
+    if (request.method() !== 'POST') return false;
+    const path = new URL(response.url()).pathname;
+    const body = request.postData() ?? '';
+    return this.fieldSave
+      ? path === this.fieldSave.path && body.includes(`"${this.fieldSave.field}"`)
+      : path === '/digital-design-of-service/api/v1/files' && body.includes('"TextContent"');
+  }
+
+  // The request carries the editor HTML as base64; return the visible text only.
+  private savedText(body: string): string {
+    const decode = (value: string): string => Buffer.from(value, 'base64').toString('utf8');
+    let html: string;
+    if (this.fieldSave) {
+      const encoded = (JSON.parse(body) as Record<string, string>)[this.fieldSave.field] ?? '';
+      html = decode(decode(encoded));
+    } else {
+      html = decode(/"TextContent":"([^"]*)"/.exec(body)?.[1] ?? '');
+    }
+    return html.replace(/<[^>]*>/g, '').replaceAll('&nbsp;', ' ');
+  }
+
   // Runs the action that makes the editor save, and checks the request carries the expected text.
   private async waitForSaveAfter(action: () => Promise<void>, expectedText: string): Promise<void> {
-    const saved = this.page.waitForResponse(
-      (response) =>
-        new URL(response.url()).pathname === '/digital-design-of-service/api/v1/files' &&
-        response.request().method() === 'POST' &&
-        (response.request().postData() ?? '').includes('"TextContent"'),
-      { timeout: 15000 },
-    );
+    const saved = this.page.waitForResponse((response) => this.isSaveRequest(response), {
+      timeout: 15000,
+    });
     await action();
     const response = await saved;
     expect(
       response.ok(),
       `Saving ${this.label} failed with HTTP ${response.status()}`,
     ).toBeTruthy();
-    // The request carries the editor HTML as base64; compare the visible text only.
-    const encoded = /"TextContent":"([^"]*)"/.exec(response.request().postData() ?? '')?.[1] ?? '';
-    const requestText = Buffer.from(encoded, 'base64')
-      .toString('utf8')
-      .replace(/<[^>]*>/g, '')
-      .replaceAll('&nbsp;', ' ');
-    expect(requestText).toBe(expectedText);
+    expect(this.savedText(response.request().postData() ?? '')).toBe(expectedText);
   }
 
   async saveByClickingEmptyArea(): Promise<void> {

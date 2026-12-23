@@ -9,8 +9,8 @@ Feature: 3D Plot file management
     And the user expands the 3D Plot panel
 
   @3d-plot
-  Scenario: Delete an existing 3D Plot file
-    Then the user deletes an existing 3D Plot file
+  Scenario: Delete all existing 3D Plot files
+    Then the user deletes all existing 3D Plot files
 
   @3d-plot
   Scenario: Upload a file to the 3D Plot panel

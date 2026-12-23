@@ -16,11 +16,10 @@ Given(
 );
 
 Then(
-  'the user deletes an existing file in the "Equipment Configurations" SDL section',
+  'the user deletes all existing files in the "Equipment Configurations" SDL section',
   async ({ sdlFilesPage }) => {
     const panel = sdlFilesPage.section(SECTION);
-    await panel.ensureFile();
-    await panel.deleteFile();
+    await panel.deleteAllFiles();
   },
 );
 

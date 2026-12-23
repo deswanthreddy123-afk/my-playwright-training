@@ -3,7 +3,7 @@ Feature: SDL Logging Procedures file management
   # Well: Deswanth Well / Deswanth Wellbore / Deswanth Design
   # Navigation: Engineering & Modeling > SDL > Logging Procedures section
   # Upload file: testdata/Testing.jpg
-  # The existing file in the panel, the Copy to Sections button, the Import / Editor toggle
+  # The delete-all scenario removes existing files. The Copy to Sections button, Import / Editor toggle
   # and Mark as Completed are not touched.
 
   Background:
@@ -11,8 +11,8 @@ Feature: SDL Logging Procedures file management
     And the user expands the "Logging Procedures" SDL section panel
 
   @sdl-logging-procedures
-  Scenario: Delete an existing Logging Procedures file
-    Then the user deletes an existing file in the "Logging Procedures" SDL section
+  Scenario: Delete all existing Logging Procedures files
+    Then the user deletes all existing files in the "Logging Procedures" SDL section
 
   @sdl-logging-procedures
   Scenario: Upload a file to the Logging Procedures panel

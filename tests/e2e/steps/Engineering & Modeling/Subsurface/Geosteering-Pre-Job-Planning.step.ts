@@ -25,10 +25,9 @@ Given(
 );
 
 Then(
-  'the user deletes an existing Subsurface Geosteering Pre-Job Planning file',
+  'the user deletes all existing Subsurface Geosteering Pre-Job Planning files',
   async ({ subsurfaceGeosteeringPage }) => {
-    await subsurfaceGeosteeringPage.ensureFile();
-    await subsurfaceGeosteeringPage.deleteFile();
+    await subsurfaceGeosteeringPage.deleteAllFiles();
   },
 );
 

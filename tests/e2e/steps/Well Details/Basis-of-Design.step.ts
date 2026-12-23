@@ -15,10 +15,9 @@ Given('the user expands the Basis of Design panel', async ({ basisOfDesignPage }
 });
 
 Then(
-  'the user deletes an existing file in the Basis of Design panel',
+  'the user deletes all existing files in the Basis of Design panel',
   async ({ basisOfDesignPage }) => {
-    await basisOfDesignPage.ensureFile();
-    await basisOfDesignPage.deleteFile();
+    await basisOfDesignPage.deleteAllFiles();
   },
 );
 

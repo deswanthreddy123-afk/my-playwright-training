@@ -9,8 +9,8 @@ Feature: Offset Well Details file management
     And the user expands the Offset Well Details panel
 
   @offset-well-details
-  Scenario: Delete an existing Offset Well Details file
-    Then the user deletes an existing Offset Well Details file
+  Scenario: Delete all existing Offset Well Details files
+    Then the user deletes all existing Offset Well Details files
 
   @offset-well-details
   Scenario: Upload a file to the Offset Well Details panel

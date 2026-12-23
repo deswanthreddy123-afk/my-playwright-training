@@ -9,8 +9,8 @@ Feature: Well Plan & Consideration file management
     And the user expands the Well Plan & Consideration panel
 
   @well-plan
-  Scenario: Delete an existing file from Well Plan & Consideration
-    Then the user deletes an existing file from Well Plan & Consideration
+  Scenario: Delete all existing files from Well Plan & Consideration
+    Then the user deletes all existing files from Well Plan & Consideration
 
   @well-plan
   Scenario: Upload a file from the Well Plan & Consideration panel

@@ -22,10 +22,9 @@ Given('the user expands the Bit & Hole Opener Details panel', async ({ bitHoleOp
 });
 
 Then(
-  'the user deletes an existing file in the {string} Bit & Hole Opener section',
+  'the user deletes all existing files in the {string} Bit & Hole Opener section',
   async ({ bitHoleOpenerPage }, section: string) => {
-    await bitHoleOpenerPage.section(section).ensureFile();
-    await bitHoleOpenerPage.section(section).deleteFile();
+    await bitHoleOpenerPage.section(section).deleteAllFiles();
   },
 );
 

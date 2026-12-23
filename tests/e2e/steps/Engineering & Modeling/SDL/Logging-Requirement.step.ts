@@ -13,11 +13,10 @@ Given('the user expands the "Logging Requirement" SDL section panel', async ({ s
 });
 
 Then(
-  'the user deletes an existing file in the "Logging Requirement" SDL section',
+  'the user deletes all existing files in the "Logging Requirement" SDL section',
   async ({ sdlFilesPage }) => {
     const panel = sdlFilesPage.section(SECTION);
-    await panel.ensureFile();
-    await panel.deleteFile();
+    await panel.deleteAllFiles();
   },
 );
 

@@ -18,8 +18,8 @@ Feature: Well Details Meeting Notes
       Given the user switches the Meeting Notes panel to Import
 
     @meeting-notes @meeting-notes-import
-    Scenario: Delete an existing Meeting Notes file
-      Then the user deletes an existing file in the Meeting Notes panel
+    Scenario: Delete all existing Meeting Notes files
+      Then the user deletes all existing files in the Meeting Notes panel
 
     @meeting-notes @meeting-notes-import
     Scenario: Upload a file to the Meeting Notes panel`9876

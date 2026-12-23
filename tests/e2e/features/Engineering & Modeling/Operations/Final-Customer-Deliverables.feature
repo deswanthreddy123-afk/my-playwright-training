@@ -12,8 +12,8 @@ Feature: Operations Final Customer Deliverables file management
     And the user expands the "Final Customer Deliverables" Operations section panel
 
   @operations-final-customer-deliverables
-  Scenario: Delete an existing Final Customer Deliverables file
-    Then the user deletes an existing file in the "Final Customer Deliverables" Operations section
+  Scenario: Delete all existing Final Customer Deliverables files
+    Then the user deletes all existing files in the "Final Customer Deliverables" Operations section
 
   @operations-final-customer-deliverables
   Scenario: Upload a file to the Final Customer Deliverables panel

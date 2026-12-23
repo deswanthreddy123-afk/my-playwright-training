@@ -15,8 +15,8 @@ Feature: Bit & Hole Opener Details file management
   Rule: Bit Details
 
     @bit-hole-opener @bit-details
-    Scenario: Delete an existing Bit Details file
-      Then the user deletes an existing file in the "Bit Details" Bit & Hole Opener section
+    Scenario: Delete all existing Bit Details files
+      Then the user deletes all existing files in the "Bit Details" Bit & Hole Opener section
 
     @bit-hole-opener @bit-details
     Scenario: Upload a file to Bit Details
@@ -63,8 +63,8 @@ Feature: Bit & Hole Opener Details file management
   Rule: Offset Bit Run
 
     @bit-hole-opener @offset-bit-run
-    Scenario: Delete an existing Offset Bit Run file
-      Then the user deletes an existing file in the "Offset Bit Run" Bit & Hole Opener section
+    Scenario: Delete all existing Offset Bit Run files
+      Then the user deletes all existing files in the "Offset Bit Run" Bit & Hole Opener section
 
     @bit-hole-opener @offset-bit-run
     Scenario: Upload a file to Offset Bit Run
@@ -111,8 +111,8 @@ Feature: Bit & Hole Opener Details file management
   Rule: Sparta Summary
 
     @bit-hole-opener @sparta-summary
-    Scenario: Delete an existing Sparta Summary file
-      Then the user deletes an existing file in the "Sparta Summary" Bit & Hole Opener section
+    Scenario: Delete all existing Sparta Summary files
+      Then the user deletes all existing files in the "Sparta Summary" Bit & Hole Opener section
 
     @bit-hole-opener @sparta-summary
     Scenario: Upload a file to Sparta Summary
@@ -159,8 +159,8 @@ Feature: Bit & Hole Opener Details file management
   Rule: Reamer Design
 
     @bit-hole-opener @reamer-design
-    Scenario: Delete an existing Reamer Design file
-      Then the user deletes an existing file in the "Reamer Design" Bit & Hole Opener section
+    Scenario: Delete all existing Reamer Design files
+      Then the user deletes all existing files in the "Reamer Design" Bit & Hole Opener section
 
     @bit-hole-opener @reamer-design
     Scenario: Upload a file to Reamer Design

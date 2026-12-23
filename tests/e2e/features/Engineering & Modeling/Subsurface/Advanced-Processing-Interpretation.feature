@@ -13,8 +13,8 @@ Feature: Subsurface Advanced Processing/Interpretation file management
     And the user expands the Subsurface Advanced Processing Interpretation panel
 
   @subsurface-advanced-processing
-  Scenario: Delete an existing Advanced Processing/Interpretation file
-    Then the user deletes an existing Subsurface Advanced Processing Interpretation file
+  Scenario: Delete all existing Advanced Processing/Interpretation files
+    Then the user deletes all existing Subsurface Advanced Processing Interpretation files
 
   @subsurface-advanced-processing
   Scenario: Upload a file to the Advanced Processing/Interpretation panel

@@ -64,6 +64,48 @@ Then(
 );
 
 When(
+  'the user unchecks any checked Wellplan Components checkboxes',
+  async ({ wellPlanningChecklistPage }) => {
+    await wellPlanningChecklistPage.clearComponentChecks();
+  },
+);
+
+Then(
+  'no Wellplan Components checkboxes should be selected',
+  async ({ wellPlanningChecklistPage }) => {
+    await wellPlanningChecklistPage.verifyNoComponentChecks();
+  },
+);
+
+When(
+  'the user checks all Wellplan Components checkboxes one by one',
+  async ({ wellPlanningChecklistPage }) => {
+    await wellPlanningChecklistPage.checkComponentItemsOneByOne();
+  },
+);
+
+When(
+  'the user unchecks any checked Anti-Collision Analysis checkboxes',
+  async ({ wellPlanningChecklistPage }) => {
+    await wellPlanningChecklistPage.clearAnalysisChecks();
+  },
+);
+
+Then(
+  'no Anti-Collision Analysis checkboxes should be selected',
+  async ({ wellPlanningChecklistPage }) => {
+    await wellPlanningChecklistPage.verifyNoAnalysisChecks();
+  },
+);
+
+When(
+  'the user checks all Anti-Collision Analysis checkboxes one by one',
+  async ({ wellPlanningChecklistPage }) => {
+    await wellPlanningChecklistPage.checkAnalysisItemsOneByOne();
+  },
+);
+
+When(
   'the user saves the Well Planning Checklist if there are changes',
   async ({ wellPlanningChecklistPage }) => {
     await wellPlanningChecklistPage.saveChecklist();

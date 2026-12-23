@@ -49,8 +49,8 @@ Feature: Optimum Operating Window rows and files
       And the user expands the Optimum Operating Window panel
 
     @optimum-operating-window @oow-files
-    Scenario: Delete an existing Optimum Operating Window file
-      Then the user deletes an existing Optimum Operating Window file
+    Scenario: Delete all existing Optimum Operating Window files
+      Then the user deletes all existing Optimum Operating Window files
 
     @optimum-operating-window @oow-files
     Scenario: Upload a file to the Optimum Operating Window panel

@@ -7,6 +7,11 @@ export const SURVEYING_PROGRAM_EDITORS = [
   'Frequency / Comments',
 ] as const;
 type SurveyingProgramEditor = (typeof SURVEYING_PROGRAM_EDITORS)[number];
+// Field of the surveying-program save request that carries each editor's text.
+const SAVE_FIELDS: Record<SurveyingProgramEditor, string> = {
+  'Survey Tool / Supplier': 'surveyTool',
+  'Frequency / Comments': 'frequency',
+};
 
 // The Surveying Program editors live in the "Survey Program" panel on the Trajectory page. The
 // Operations page only shows them read-only. Each hole-section tab has its own pair of editors.
@@ -48,6 +53,10 @@ export class SurveyingProgramPage extends LoginPage {
         // The label above the editor is plain text, away from the sticky page header.
         this.field(known).locator('.field-label'),
         known,
+        {
+          path: '/digital-design-of-service/api/v1/operations/surveying-program',
+          field: SAVE_FIELDS[known],
+        },
       );
       this.editors.set(known, editor);
     }

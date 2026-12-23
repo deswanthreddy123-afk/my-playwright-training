@@ -13,8 +13,8 @@ Feature: Subsurface Best Practice Considered file management
     And the user expands the Subsurface Best Practice Considered panel
 
   @subsurface-best-practice
-  Scenario: Delete an existing Best Practice Considered file
-    Then the user deletes an existing Subsurface Best Practice Considered file
+  Scenario: Delete all existing Best Practice Considered files
+    Then the user deletes all existing Subsurface Best Practice Considered files
 
   @subsurface-best-practice
   Scenario: Upload a file to the Best Practice Considered panel

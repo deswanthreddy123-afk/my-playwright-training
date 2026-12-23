@@ -12,8 +12,8 @@ Feature: Operations Logging Procedures file management
     And the user expands the "Logging Procedures" Operations section panel
 
   @operations-logging-procedures
-  Scenario: Delete an existing Logging Procedures file
-    Then the user deletes an existing file in the "Logging Procedures" Operations section
+  Scenario: Delete all existing Logging Procedures files
+    Then the user deletes all existing files in the "Logging Procedures" Operations section
 
   @operations-logging-procedures
   Scenario: Upload a file to the Logging Procedures panel

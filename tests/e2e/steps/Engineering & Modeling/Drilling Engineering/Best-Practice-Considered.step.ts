@@ -21,9 +21,8 @@ Given('the user expands the Best Practice Considered panel', async ({ bestPracti
   await bestPracticePage.expandPanel();
 });
 
-Then('the user deletes an existing Best Practice Considered file', async ({ bestPracticePage }) => {
-  await bestPracticePage.ensureFile();
-  await bestPracticePage.deleteFile();
+Then('the user deletes all existing Best Practice Considered files', async ({ bestPracticePage }) => {
+  await bestPracticePage.deleteAllFiles();
 });
 
 When('the user uploads a file to Best Practice Considered', async ({ bestPracticePage }) => {

@@ -14,9 +14,8 @@ When('the user expands the Offset Well Details panel', async ({ offsetWellDetail
   await offsetWellDetailsPage.expandPanel();
 });
 
-Then('the user deletes an existing Offset Well Details file', async ({ offsetWellDetailsPage }) => {
-  await offsetWellDetailsPage.ensureFile();
-  await offsetWellDetailsPage.deleteFile();
+Then('the user deletes all existing Offset Well Details files', async ({ offsetWellDetailsPage }) => {
+  await offsetWellDetailsPage.deleteAllFiles();
 });
 
 When('the user uploads a file to Offset Well Details', async ({ offsetWellDetailsPage }) => {

@@ -26,11 +26,10 @@ Given(
 );
 
 Then(
-  'the user deletes an existing file in the "Best Practice Considered" Operations section',
+  'the user deletes all existing files in the "Best Practice Considered" Operations section',
   async ({ operationsFilesPage }) => {
     const panel = operationsFilesPage.section(SECTION);
-    await panel.ensureFile();
-    await panel.deleteFile();
+    await panel.deleteAllFiles();
   },
 );
 

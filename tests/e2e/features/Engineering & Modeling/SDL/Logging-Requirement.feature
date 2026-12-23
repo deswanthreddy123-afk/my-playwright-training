@@ -3,7 +3,7 @@ Feature: SDL Logging Requirement file management
   # Well: Deswanth Well / Deswanth Wellbore / Deswanth Design
   # Navigation: Engineering & Modeling > SDL > Logging Requirement section
   # Upload file: testdata/Testing.jpg
-  # The existing file in the panel, the Copy to Sections button, the Import / Editor toggle
+  # The delete-all scenario removes existing files. The Copy to Sections button, Import / Editor toggle
   # and Mark as Completed are not touched.
 
   Background:
@@ -11,8 +11,8 @@ Feature: SDL Logging Requirement file management
     And the user expands the "Logging Requirement" SDL section panel
 
   @sdl-logging-requirement
-  Scenario: Delete an existing Logging Requirement file
-    Then the user deletes an existing file in the "Logging Requirement" SDL section
+  Scenario: Delete all existing Logging Requirement files
+    Then the user deletes all existing files in the "Logging Requirement" SDL section
 
   @sdl-logging-requirement
   Scenario: Upload a file to the Logging Requirement panel

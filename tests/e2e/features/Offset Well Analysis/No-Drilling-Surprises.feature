@@ -10,8 +10,8 @@ Feature: No Drilling Surprises section
     And the user expands the No Drilling Surprises panel
 
   @no-drilling-surprises
-  Scenario: Delete an existing No Drilling Surprises file
-    Then the user deletes an existing No Drilling Surprises file
+  Scenario: Delete all existing No Drilling Surprises files
+    Then the user deletes all existing No Drilling Surprises files
 
   @no-drilling-surprises
   Scenario: Upload a file to the No Drilling Surprises panel

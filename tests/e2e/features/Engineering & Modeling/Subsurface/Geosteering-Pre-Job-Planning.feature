@@ -12,8 +12,8 @@ Feature: Subsurface Geosteering Pre-Job Planning file management
     And the user expands the Subsurface Geosteering Pre-Job Planning panel
 
   @subsurface-geosteering
-  Scenario: Delete an existing Geosteering Pre-Job Planning file
-    Then the user deletes an existing Subsurface Geosteering Pre-Job Planning file
+  Scenario: Delete all existing Geosteering Pre-Job Planning files
+    Then the user deletes all existing Subsurface Geosteering Pre-Job Planning files
 
   @subsurface-geosteering
   Scenario: Upload a file to the Geosteering Pre-Job Planning panel

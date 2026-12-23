@@ -3,7 +3,7 @@ Feature: SDL Radiation Compliance file management
   # Well: Deswanth Well / Deswanth Wellbore / Deswanth Design
   # Navigation: Engineering & Modeling > SDL > Radiation Compliance section
   # Upload file: testdata/Testing.jpg
-  # The existing file in the panel, the Copy to Sections button, the Import / Editor toggle
+  # The delete-all scenario removes existing files. The Copy to Sections button, Import / Editor toggle
   # and Mark as Completed are not touched.
 
   Background:
@@ -11,8 +11,8 @@ Feature: SDL Radiation Compliance file management
     And the user expands the "Radiation Compliance" SDL section panel
 
   @sdl-radiation-compliance
-  Scenario: Delete an existing Radiation Compliance file
-    Then the user deletes an existing file in the "Radiation Compliance" SDL section
+  Scenario: Delete all existing Radiation Compliance files
+    Then the user deletes all existing files in the "Radiation Compliance" SDL section
 
   @sdl-radiation-compliance
   Scenario: Upload a file to the Radiation Compliance panel

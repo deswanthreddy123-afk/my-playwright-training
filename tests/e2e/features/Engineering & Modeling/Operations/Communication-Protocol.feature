@@ -12,8 +12,8 @@ Feature: Operations Communication Protocol file management
     And the user expands the "Communication Protocol" Operations section panel
 
   @operations-communication-protocol
-  Scenario: Delete an existing Communication Protocol file
-    Then the user deletes an existing file in the "Communication Protocol" Operations section
+  Scenario: Delete all existing Communication Protocol files
+    Then the user deletes all existing files in the "Communication Protocol" Operations section
 
   @operations-communication-protocol
   Scenario: Upload a file to the Communication Protocol panel

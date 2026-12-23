@@ -11,9 +11,8 @@ Given('the user expands the File Repository panel', async ({ fileRepositoryPage 
   await fileRepositoryPage.expandPanel();
 });
 
-Then('the user deletes an existing file in the File Repository', async ({ fileRepositoryPage }) => {
-  await fileRepositoryPage.ensureFile();
-  await fileRepositoryPage.deleteFile();
+Then('the user deletes all existing files in the File Repository', async ({ fileRepositoryPage }) => {
+  await fileRepositoryPage.deleteAllFiles();
 });
 
 When('the user uploads a file to the File Repository', async ({ fileRepositoryPage }) => {

@@ -12,10 +12,9 @@ When('the user expands the Well Plan & Consideration panel', async ({ wellPlanPa
 });
 
 Then(
-  'the user deletes an existing file from Well Plan & Consideration',
+  'the user deletes all existing files from Well Plan & Consideration',
   async ({ wellPlanPage }) => {
-    await wellPlanPage.ensureFile();
-    await wellPlanPage.deleteFile();
+    await wellPlanPage.deleteAllFiles();
   },
 );
 

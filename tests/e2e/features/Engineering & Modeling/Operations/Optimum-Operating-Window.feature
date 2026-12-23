@@ -42,8 +42,8 @@ Feature: Operations Optimum Operating Window rows and files
   Rule: File upload
 
     @operations-optimum-operating-window @operations-oow-files
-    Scenario: Delete an existing Optimum Operating Window file
-      Then the user deletes an existing Operations Optimum Operating Window file
+    Scenario: Delete all existing Optimum Operating Window files
+      Then the user deletes all existing Operations Optimum Operating Window files
 
     @operations-optimum-operating-window @operations-oow-files
     Scenario: Upload a file to the Optimum Operating Window panel

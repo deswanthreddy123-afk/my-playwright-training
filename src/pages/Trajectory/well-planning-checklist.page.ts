@@ -71,6 +71,18 @@ export class WellPlanningChecklistPage extends LoginPage {
     }
   }
 
+  async clearComponentChecks(): Promise<void> {
+    await this.clearChecks(this.components, componentRoleLabels, '.checksheet-item-row');
+  }
+
+  async verifyNoComponentChecks(): Promise<void> {
+    await this.verifyNoChecks(this.components, componentRoleLabels, '.checksheet-item-row');
+  }
+
+  async checkComponentItemsOneByOne(): Promise<void> {
+    await this.checkItemsOneByOne(this.components, '.checksheet-item-row');
+  }
+
   async verifySelectedComponents(expectedCount: number): Promise<void> {
     await this.verifyCheckedSection(
       this.components,
@@ -102,6 +114,41 @@ export class WellPlanningChecklistPage extends LoginPage {
     for (const item of await items.all()) await expect(item).toBeChecked();
   }
 
+  // Uncheck every item first, then any role header that stays checked.
+  private async clearChecks(
+    section: Locator,
+    headerLabels: readonly string[],
+    rowSelector: string,
+  ): Promise<void> {
+    const items = section.locator(rowSelector).getByRole('checkbox');
+    for (const item of await items.all()) {
+      if (await item.isChecked()) await item.uncheck();
+    }
+    for (const label of headerLabels) {
+      const header = section.getByRole('checkbox', { name: label, exact: true });
+      if (await header.isChecked()) await header.uncheck();
+    }
+  }
+
+  private async verifyNoChecks(
+    section: Locator,
+    headerLabels: readonly string[],
+    rowSelector: string,
+  ): Promise<void> {
+    for (const label of headerLabels) {
+      await expect(section.getByRole('checkbox', { name: label, exact: true })).not.toBeChecked();
+    }
+    for (const item of await section.locator(rowSelector).getByRole('checkbox').all()) {
+      await expect(item).not.toBeChecked();
+    }
+  }
+
+  private async checkItemsOneByOne(section: Locator, rowSelector: string): Promise<void> {
+    for (const item of await section.locator(rowSelector).getByRole('checkbox').all()) {
+      await item.check();
+    }
+  }
+
   async openAnalysis(): Promise<void> {
     await this.openTab('Anti-Collision Analysis');
     for (const label of analysisRoleLabels) {
@@ -113,6 +160,18 @@ export class WellPlanningChecklistPage extends LoginPage {
     for (const label of analysisRoleLabels) {
       await this.analysis.getByRole('checkbox', { name: label, exact: true }).check();
     }
+  }
+
+  async clearAnalysisChecks(): Promise<void> {
+    await this.clearChecks(this.analysis, analysisRoleLabels, '.anticollision-item-row');
+  }
+
+  async verifyNoAnalysisChecks(): Promise<void> {
+    await this.verifyNoChecks(this.analysis, analysisRoleLabels, '.anticollision-item-row');
+  }
+
+  async checkAnalysisItemsOneByOne(): Promise<void> {
+    await this.checkItemsOneByOne(this.analysis, '.anticollision-item-row');
   }
 
   async verifySelectedAnalysis(expectedCount: number): Promise<void> {

@@ -74,6 +74,11 @@ are in `src/pages/Trajectory/`. Shared login and file-panel helpers remain in
 `src/pages/`.
 BDD generation discovers feature files recursively, including this folder.
 
+**Warning:** The `Delete all existing ... files` scenarios permanently delete every file
+in the selected uploader or File Repository table, not just test fixtures. Some
+uploaders share file lists. Run these scenarios only against data you can delete.
+Other scenarios can upload new test files after the delete-all scenario finishes.
+
 Trajectory scenarios select the exact `Deswanth Well` card each time rather than
 reusing a trajectory URL from another scenario. Missing or duplicate exact
 matches fail before any file actions are performed.
@@ -81,8 +86,7 @@ matches fail before any file actions are performed.
 `Well-Details.feature` opens the verified `Deswanth Well / Deswanth Wellbore /
 Deswanth Design` job (`f67c6a06-8c6d-467e-8e7f-bcc5e4a417ce`) directly because
 two home-page cards share the same well and wellbore names. It verifies all three
-names before file actions, scopes those actions to the Well Details panel, and
-creates its own file preconditions so individual scenarios can run independently.
+names before file actions and scopes those actions to the Well Details panel.
 Downloads are saved under the scenario's test-results directory and checked
 against the uploaded fixture.
 
@@ -105,7 +109,7 @@ overwrite confirmation before accepting or cancelling it.
 
 `3D-Plot.feature` mirrors the nine Directional Plot file-management scenarios
 using the same verified design and fixture, with all actions scoped to the
-3D Plot panel. Existing files with other names are left untouched.
+3D Plot panel. Its delete-all scenario also removes files with other names.
 
 `Offset Well Analysis/Offset-Well-Details.feature` runs the same nine scenarios
 in the Offset Well Details section. It opens the verified design, then uses the
@@ -117,8 +121,8 @@ toggle is not touched.
 
 `Offset Well Analysis/No-Drilling-Surprises.feature` opens the same design, goes
 to Offset Well Analysis > Subsurface (the `/offset-well-analysis/subsurface`
-link) and expands No Drilling Surprises. It runs the same nine file scenarios
-(other existing files such as `DOS_121.png` are left untouched) plus a tenth
+link) and expands No Drilling Surprises. It runs the same nine file scenarios,
+including deletion of all existing files, plus a tenth
 that types `ಪೆದ್ದಿರೆಡ್ಡಿ ದೇಶವಂತ್ ರೆಡ್ಡಿ` into the editor, clicks the empty area to
 save it, clicks Translate, and verifies the text becomes Latin-script English
 (currently `Peddireddi Deshavant Reddy`, recorded as a `translation` annotation
@@ -199,9 +203,8 @@ SDL page: `Logging-Requirement`, `Logging-Procedures`, `Rig-Survey`,
 runs the nine 3D Plot scenarios plus the rename scenario (60 tests, tags such as
 `@sdl-rig-survey`). The SDL page has no hole-section tabs, so each panel is found by its
 title (`sdl-file-panel.page.ts`; `sdl-file-panels.page.ts` hands out the page for a
-section name), and every feature has its own step and page file. The panels are
-already marked Completed and hold a file of their own; the scenarios only touch
-`Testing.jpg`, `Testing-second.jpg` and the renamed file, and never the Mark as Completed
+section name), and every feature has its own step and page file. The delete-all
+scenarios remove existing files; the scenarios never touch the Mark as Completed
 toggle. The feature title, steps and tags use "SDL" so they never clash with Operations
 "Logging Procedures".
 
@@ -211,7 +214,7 @@ the rename scenario on the Basis of Design panel of the Well Details page. The p
 path is used by this panel only; every other panel still uses `testdata/Testing.jpg`) and uploads the same
 PDF as `VRental-receipt-second.pdf` for the second-file and rename scenarios. The base class
 `trajectory-file-panel.page.ts` gets the file name, second name and MIME type from the overridable
-`uploadName`, `secondUploadName` and `uploadMimeType`. The two PDFs already in the panel are not touched;
+`uploadName`, `secondUploadName` and `uploadMimeType`. The delete-all scenario removes existing PDFs;
 the renamed file is `TESTING DEMO.pdf`. The panel is already marked Completed, and the scenarios never
 touch that toggle.
 
@@ -231,6 +234,18 @@ Section Objectives and KPIs scenario on the panel's single rich-text editor: Kan
 clicking out of the editor (the "Meeting Actions" heading is the neutral area), translated, and the saved text
 is checked after reloading the page. Existing text is deleted first.
 
+`Planned Operations/Logistics.feature` mirrors the Meeting Notes Import and Editor
+scenarios. The delete-all case removes existing Logistics files, and the editor case
+replaces saved text. The Schematic-reference case is an ordinary upload, not a transfer;
+the transit-time value is not changed.
+
+`Planned Operations/Time-vs-Depth.feature` adds a 30-inch hole section using the
+reference values, which can change chained depths in existing rows. The starting
+depths must be editable; this depends on the existing sections. Hole Opener and
+Formations are blank as in the reference; all available BHA items are selected.
+The unlock and delete scenarios exercise the row controls. The delete scenario
+creates and removes a uniquely identified contingency row, not an existing row.
+
 `Document Library/File-Repository.feature` (`@file-repository`, 13 tests) runs the same nine
 file scenarios, the rename scenario, a `Reject` scenario (row Select menu > Reject, which saves straight
 away and turns the file's Document Verification to Rejected), a `Mark Verified` scenario on an untagged
@@ -241,8 +256,8 @@ page. That panel is a table, not a card list, so `file-repository.page.ts` overr
 row locator, the "file is saved" check (a row appears; there is no "Completed" status), the
 delete confirmation wording (No / Yes instead of Cancel / Delete) and the rename: the row's
 Select menu > Edit turns the name into an input, and the new name is saved when the field
-loses focus. The panel is already open when the page loads. The page's existing files are
-not touched, but uploading moves the section from Completed to In Progress. The renamed
+loses focus. The panel is already open when the page loads. The delete-all scenario removes
+existing files, and uploading moves the section from Completed to In Progress. The renamed
 `TESTING DEMO.jpg` stays in the table, and is deleted first on the next run.
 
 `Engineering & Modeling/Operations/Optimum-Operating-Window.feature` runs the
@@ -417,7 +432,7 @@ Country and Company filters are left alone. Both well-selection pages share
 CF Plot, Ladder Plot, and TC Plot (24 total). It uses the same verified design
 and shared file helpers, with each uploader and file row scoped to its exact
 named subsection rather than a page-level file index. Download bytes and actual
-delete/overwrite confirmations are verified; unrelated files are left untouched.
+delete/overwrite confirmations are verified; delete-all removes all files in the selected uploader.
 
 `Anti-Collision-Overview.feature` opens the same verified Deswanth Design and
 fills the six questionnaire answers from the reference image: planned survey

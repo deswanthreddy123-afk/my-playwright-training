@@ -14,8 +14,8 @@ Feature: BHA file management
   Rule: BHA Tally
 
     @bha @bha-tally
-    Scenario: Delete an existing BHA Tally file
-      Then the user deletes an existing file in the "BHA Tally" BHA section
+    Scenario: Delete all existing BHA Tally files
+      Then the user deletes all existing files in the "BHA Tally" BHA section
 
     @bha @bha-tally
     Scenario: Upload a file to BHA Tally
@@ -62,8 +62,8 @@ Feature: BHA file management
   Rule: Steering Requirements
 
     @bha @steering-requirements
-    Scenario: Delete an existing Steering Requirements file
-      Then the user deletes an existing file in the "Steering Requirements" BHA section
+    Scenario: Delete all existing Steering Requirements files
+      Then the user deletes all existing files in the "Steering Requirements" BHA section
 
     @bha @steering-requirements
     Scenario: Upload a file to Steering Requirements
@@ -110,8 +110,8 @@ Feature: BHA file management
   Rule: BHA Modeling
 
     @bha @bha-modeling
-    Scenario: Delete an existing BHA Modeling file
-      Then the user deletes an existing file in the "BHA Modeling" BHA section
+    Scenario: Delete all existing BHA Modeling files
+      Then the user deletes all existing files in the "BHA Modeling" BHA section
 
     @bha @bha-modeling
     Scenario: Upload a file to BHA Modeling

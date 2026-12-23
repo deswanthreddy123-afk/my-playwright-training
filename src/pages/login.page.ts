@@ -102,20 +102,25 @@ export class LoginPage {
   async openDesignTrajectory(): Promise<void> {
     // Duplicate home-page cards share well/wellbore names but reference different designs.
     const url = new URL('/digital-design-of-service/trajectory', this.DOSUrl);
-    url.searchParams.set('job', 'f67c6a06-8c6d-467e-8e7f-bcc5e4a417ce');
+    url.searchParams.set('job', '96c025a7-5fe0-4827-a331-6c16ffde7ae0');
     await this.page.goto(url.href, { waitUntil: 'domcontentloaded' });
-    await expect(this.page.locator('.well-select').getByRole('combobox')).toHaveText(
-      'Deswanth Well',
-      { timeout: 30000 },
-    );
+    // The sign-in redirect can land on Home and drop the link, so open it once more if the
+    // Trajectory page selectors never appear.
+    const wellSelect = this.page.locator('.well-select').getByRole('combobox');
+    const loaded = await wellSelect
+      .waitFor({ timeout: 20000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!loaded) await this.page.goto(url.href, { waitUntil: 'domcontentloaded' });
+    await expect(wellSelect).toHaveText('Deswanth Well', { timeout: 30000 });
     await expect(this.page.locator('.wellbore-select').getByRole('combobox')).toHaveText(
       'Deswanth Wellbore',
       { timeout: 30000 },
     );
     await expect(
       this.page.locator('.design-name-value'),
-      'Expected Deswanth Design, not a duplicate well design',
-    ).toHaveText('Deswanth Design', { timeout: 30000 });
+      'Expected Deswanth Design1, not a duplicate well design',
+    ).toHaveText('Deswanth Design1', { timeout: 30000 });
     // The app may add other parameters (e.g. country) to the address, so check the job id only.
     await expect
       .poll(() => new URL(this.page.url()).searchParams.get('job'))
@@ -162,6 +167,15 @@ export class LoginPage {
     await this.expectDeswanthDesignSelected();
   }
 
+  async openPlannedOperations(): Promise<void> {
+    await this.openDesignTrajectory();
+    await this.page.locator('a[href$="/planned-operations"]').click();
+    await expect(this.page).toHaveURL(/\/planned-operations/);
+    await expect(this.page.locator('.design-name-value')).toHaveText('Deswanth Design1', {
+      timeout: 30000,
+    });
+  }
+
   async openDocumentLibrary(): Promise<void> {
     await this.openDesignTrajectory();
     await this.page.locator('a[href$="/document-library"]').click();
@@ -191,7 +205,7 @@ export class LoginPage {
       'Deswanth Wellbore',
       { timeout: 30000 },
     );
-    await expect(this.page.locator('.design-name-value')).toHaveText('Deswanth Design', {
+    await expect(this.page.locator('.design-name-value')).toHaveText('Deswanth Design1', {
       timeout: 30000,
     });
   }

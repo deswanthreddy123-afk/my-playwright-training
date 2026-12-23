@@ -44,6 +44,10 @@ import { FileRepositoryPage } from '../pages/Document Library/file-repository.pa
 import { BasisOfDesignPage } from '../pages/Well Details/basis-of-design.page';
 import { MeetingNotesPage } from '../pages/Well Details/meeting-notes.page';
 import { WellTierRankSurveyPage } from '../pages/Well Details/well-tier-rank-survey.page';
+import { WellObjectivesAndKpisPage } from '../pages/Planned Operations/well-objectives-and-kpis.page';
+import { WellPrognosisAndSeismicTrajectoryPage } from '../pages/Planned Operations/well-prognosis-and-seismic-trajectory.page';
+import { LogisticsPage } from '../pages/Planned Operations/logistics.page';
+import { TimeVsDepthPage } from '../pages/Planned Operations/time-vs-depth.page';
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -93,6 +97,10 @@ type Fixtures = {
   basisOfDesignPage: BasisOfDesignPage;
   meetingNotesPage: MeetingNotesPage;
   wellTierRankSurveyPage: WellTierRankSurveyPage;
+  wellObjectivesAndKpisPage: WellObjectivesAndKpisPage;
+  wellPrognosisAndSeismicTrajectoryPage: WellPrognosisAndSeismicTrajectoryPage;
+  logisticsPage: LogisticsPage;
+  timeVsDepthPage: TimeVsDepthPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -228,6 +236,18 @@ export const test = base.extend<Fixtures>({
   },
   wellTierRankSurveyPage: async ({ page }, use) => {
     await use(new WellTierRankSurveyPage(page));
+  },
+  wellObjectivesAndKpisPage: async ({ page }, use) => {
+    await use(new WellObjectivesAndKpisPage(page));
+  },
+  wellPrognosisAndSeismicTrajectoryPage: async ({ page }, use) => {
+    await use(new WellPrognosisAndSeismicTrajectoryPage(page));
+  },
+  logisticsPage: async ({ page }, use) => {
+    await use(new LogisticsPage(page));
+  },
+  timeVsDepthPage: async ({ page }, use) => {
+    await use(new TimeVsDepthPage(page));
   },
   surveyingProgramPage: async ({ page }, use) => {
     await use(new SurveyingProgramPage(page));

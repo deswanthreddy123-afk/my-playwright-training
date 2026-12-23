@@ -4,15 +4,15 @@ Feature: Well Details Basis of Design file management
   # Navigation: Well Details > Basis of Design section
   # Upload file: C:\Users\Deswanth.Reddy\Downloads\VRental-receipt-VR-107-98.pdf
   # (the panel only accepts PDF files, and this path is used for this section only)
-  # The files already in the panel, the Import / Editor toggle and Mark as Completed are not touched.
+  # The delete-all scenario removes existing files. The Import / Editor toggle and Mark as Completed are not touched.
 
   Background:
     Given the user opens Well Details for the Basis of Design section
     And the user expands the Basis of Design panel
 
   @basis-of-design
-  Scenario: Delete an existing Basis of Design file
-    Then the user deletes an existing file in the Basis of Design panel
+  Scenario: Delete all existing Basis of Design files
+    Then the user deletes all existing files in the Basis of Design panel
 
   @basis-of-design
   Scenario: Upload a PDF file to the Basis of Design panel

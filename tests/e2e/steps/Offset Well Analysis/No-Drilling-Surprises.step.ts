@@ -15,10 +15,9 @@ When('the user expands the No Drilling Surprises panel', async ({ noDrillingSurp
 });
 
 Then(
-  'the user deletes an existing No Drilling Surprises file',
+  'the user deletes all existing No Drilling Surprises files',
   async ({ noDrillingSurprisesPage }) => {
-    await noDrillingSurprisesPage.ensureFile();
-    await noDrillingSurprisesPage.deleteFile();
+    await noDrillingSurprisesPage.deleteAllFiles();
   },
 );
 

@@ -9,8 +9,8 @@ Feature: Well Details file management
     And the user expands the Well Details panel
 
   @well-details
-  Scenario: Delete an existing file
-    Then the user deletes an existing file
+  Scenario: Delete all existing files
+    Then the user deletes all existing files
 
   @well-details
   Scenario: Upload a file from the Well Details panel

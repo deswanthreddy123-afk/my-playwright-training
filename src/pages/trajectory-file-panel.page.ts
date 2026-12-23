@@ -32,6 +32,10 @@ export abstract class TrajectoryFilePanelPage extends LoginPage {
     });
   }
 
+  protected get allFileRows(): Locator {
+    return this.panel.locator('.file-item');
+  }
+
   // Panels that list files differently (e.g. a table) override this with their own check.
   protected async expectFileReady(name = this.uploadName): Promise<void> {
     await expect(this.fileRow(name).getByText('Completed', { exact: true })).toBeVisible();
@@ -114,6 +118,41 @@ export abstract class TrajectoryFilePanelPage extends LoginPage {
 
   async deleteFile(): Promise<void> {
     await this.deleteNamedFile(this.uploadName);
+  }
+
+  async deleteAllFiles(): Promise<void> {
+    await expect(this.panel, 'Expected exactly one target file section').toHaveCount(1);
+    await this.page.waitForLoadState('networkidle', { timeout: 30000 });
+    const rows = this.allFileRows;
+
+    while (true) {
+      const count = await rows.count();
+      if (count === 0) break;
+      const deleteControl = rows.first().locator('p-button[aria-label^="Delete file "]');
+      const label = await deleteControl.getAttribute('aria-label');
+      if (!label || label === 'Delete file ') {
+        throw new Error('Cannot determine the name of the file to delete');
+      }
+      const name = label.slice('Delete file '.length);
+      await deleteControl.locator('button').click();
+      await expect(this.dialog).toContainText(`Are you sure you want to delete "${name}"?`);
+      const [response] = await Promise.all([
+        this.page.waitForResponse(
+          (response) =>
+            new URL(response.url()).pathname === '/digital-design-of-service/api/v1/files/delete' &&
+            response.request().method() === 'POST',
+        ),
+        this.dialog.getByRole('button', { name: this.confirmDeleteLabel, exact: true }).click(),
+      ]);
+      expect(
+        response.ok(),
+        `Deleting "${name}" failed with HTTP ${response.status()}`,
+      ).toBeTruthy();
+      await expect(this.dialog).toHaveCount(0);
+      await expect(rows).toHaveCount(count - 1);
+    }
+
+    await expect(rows).toHaveCount(0);
   }
 
   async cancelDelete(): Promise<void> {

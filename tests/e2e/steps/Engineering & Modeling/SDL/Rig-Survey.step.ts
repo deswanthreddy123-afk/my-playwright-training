@@ -13,11 +13,10 @@ Given('the user expands the "Rig Survey" SDL section panel', async ({ sdlFilesPa
 });
 
 Then(
-  'the user deletes an existing file in the "Rig Survey" SDL section',
+  'the user deletes all existing files in the "Rig Survey" SDL section',
   async ({ sdlFilesPage }) => {
     const panel = sdlFilesPage.section(SECTION);
-    await panel.ensureFile();
-    await panel.deleteFile();
+    await panel.deleteAllFiles();
   },
 );
 

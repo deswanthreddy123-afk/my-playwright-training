@@ -94,10 +94,9 @@ Then(
 );
 
 Then(
-  'the user deletes an existing Optimum Operating Window file',
+  'the user deletes all existing Optimum Operating Window files',
   async ({ optimumOperatingWindowPage: { files } }) => {
-    await files.ensureFile();
-    await files.deleteFile();
+    await files.deleteAllFiles();
   },
 );
 

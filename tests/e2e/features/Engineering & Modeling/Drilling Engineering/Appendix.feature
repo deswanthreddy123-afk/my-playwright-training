@@ -13,8 +13,8 @@ Feature: Appendix file management
     And the user expands the Appendix panel
 
   @appendix
-  Scenario: Delete an existing Appendix file
-    Then the user deletes an existing Appendix file
+  Scenario: Delete all existing Appendix files
+    Then the user deletes all existing Appendix files
 
   @appendix
   Scenario: Upload a file to the Appendix panel

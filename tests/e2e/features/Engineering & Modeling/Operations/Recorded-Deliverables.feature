@@ -12,8 +12,8 @@ Feature: Operations Recorded Deliverables file management
     And the user expands the "Recorded Deliverables" Operations section panel
 
   @operations-recorded-deliverables
-  Scenario: Delete an existing Recorded Deliverables file
-    Then the user deletes an existing file in the "Recorded Deliverables" Operations section
+  Scenario: Delete all existing Recorded Deliverables files
+    Then the user deletes all existing files in the "Recorded Deliverables" Operations section
 
   @operations-recorded-deliverables
   Scenario: Upload a file to the Recorded Deliverables panel

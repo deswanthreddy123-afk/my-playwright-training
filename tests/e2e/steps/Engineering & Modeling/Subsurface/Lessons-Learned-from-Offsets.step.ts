@@ -25,10 +25,9 @@ Given(
 );
 
 Then(
-  'the user deletes an existing Subsurface Lessons Learned from Offsets file',
+  'the user deletes all existing Subsurface Lessons Learned from Offsets files',
   async ({ subsurfaceLessonsLearnedPage }) => {
-    await subsurfaceLessonsLearnedPage.ensureFile();
-    await subsurfaceLessonsLearnedPage.deleteFile();
+    await subsurfaceLessonsLearnedPage.deleteAllFiles();
   },
 );
 

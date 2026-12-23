@@ -3,7 +3,7 @@ Feature: SDL Equipment Configurations file management
   # Well: Deswanth Well / Deswanth Wellbore / Deswanth Design
   # Navigation: Engineering & Modeling > SDL > Equipment Configurations section
   # Upload file: testdata/Testing.jpg
-  # The existing file in the panel, the Copy to Sections button, the Import / Editor toggle
+  # The delete-all scenario removes existing files. The Copy to Sections button, Import / Editor toggle
   # and Mark as Completed are not touched.
 
   Background:
@@ -11,8 +11,8 @@ Feature: SDL Equipment Configurations file management
     And the user expands the "Equipment Configurations" SDL section panel
 
   @sdl-equipment-configurations
-  Scenario: Delete an existing Equipment Configurations file
-    Then the user deletes an existing file in the "Equipment Configurations" SDL section
+  Scenario: Delete all existing Equipment Configurations files
+    Then the user deletes all existing files in the "Equipment Configurations" SDL section
 
   @sdl-equipment-configurations
   Scenario: Upload a file to the Equipment Configurations panel

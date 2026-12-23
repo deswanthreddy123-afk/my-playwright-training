@@ -22,10 +22,9 @@ Given('the user expands the Lessons Learned from Offsets panel', async ({ lesson
 });
 
 Then(
-  'the user deletes an existing Lessons Learned from Offsets file',
+  'the user deletes all existing Lessons Learned from Offsets files',
   async ({ lessonsLearnedPage }) => {
-    await lessonsLearnedPage.ensureFile();
-    await lessonsLearnedPage.deleteFile();
+    await lessonsLearnedPage.deleteAllFiles();
   },
 );
 

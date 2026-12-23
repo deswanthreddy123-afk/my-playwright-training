@@ -25,10 +25,9 @@ Given(
 );
 
 Then(
-  'the user deletes an existing Subsurface Well Targets Subsurface Summary file',
+  'the user deletes all existing Subsurface Well Targets Subsurface Summary files',
   async ({ subsurfaceWellTargetsPage }) => {
-    await subsurfaceWellTargetsPage.ensureFile();
-    await subsurfaceWellTargetsPage.deleteFile();
+    await subsurfaceWellTargetsPage.deleteAllFiles();
   },
 );
 

@@ -25,10 +25,9 @@ Given(
 );
 
 Then(
-  'the user deletes an existing Subsurface Advanced Processing Interpretation file',
+  'the user deletes all existing Subsurface Advanced Processing Interpretation files',
   async ({ subsurfaceAdvancedProcessingPage }) => {
-    await subsurfaceAdvancedProcessingPage.ensureFile();
-    await subsurfaceAdvancedProcessingPage.deleteFile();
+    await subsurfaceAdvancedProcessingPage.deleteAllFiles();
   },
 );
 

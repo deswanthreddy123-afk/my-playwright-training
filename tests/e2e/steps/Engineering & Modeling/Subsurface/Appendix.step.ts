@@ -19,10 +19,9 @@ Given('the user expands the Subsurface Appendix panel', async ({ subsurfaceAppen
 });
 
 Then(
-  'the user deletes an existing Subsurface Appendix file',
+  'the user deletes all existing Subsurface Appendix files',
   async ({ subsurfaceAppendixPage }) => {
-    await subsurfaceAppendixPage.ensureFile();
-    await subsurfaceAppendixPage.deleteFile();
+    await subsurfaceAppendixPage.deleteAllFiles();
   },
 );
 

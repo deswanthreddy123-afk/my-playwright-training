@@ -13,8 +13,8 @@ Feature: Subsurface Lessons Learned from Offsets file management
     And the user expands the Subsurface Lessons Learned from Offsets panel
 
   @subsurface-lessons-learned
-  Scenario: Delete an existing Lessons Learned from Offsets file
-    Then the user deletes an existing Subsurface Lessons Learned from Offsets file
+  Scenario: Delete all existing Lessons Learned from Offsets files
+    Then the user deletes all existing Subsurface Lessons Learned from Offsets files
 
   @subsurface-lessons-learned
   Scenario: Upload a file to the Lessons Learned from Offsets panel

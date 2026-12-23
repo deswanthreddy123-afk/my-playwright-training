@@ -3,7 +3,7 @@ Feature: SDL Rig Survey file management
   # Well: Deswanth Well / Deswanth Wellbore / Deswanth Design
   # Navigation: Engineering & Modeling > SDL > Rig Survey section
   # Upload file: testdata/Testing.jpg
-  # The existing file in the panel, the Copy to Sections button, the Import / Editor toggle
+  # The delete-all scenario removes existing files. The Copy to Sections button, Import / Editor toggle
   # and Mark as Completed are not touched.
 
   Background:
@@ -11,8 +11,8 @@ Feature: SDL Rig Survey file management
     And the user expands the "Rig Survey" SDL section panel
 
   @sdl-rig-survey
-  Scenario: Delete an existing Rig Survey file
-    Then the user deletes an existing file in the "Rig Survey" SDL section
+  Scenario: Delete all existing Rig Survey files
+    Then the user deletes all existing files in the "Rig Survey" SDL section
 
   @sdl-rig-survey
   Scenario: Upload a file to the Rig Survey panel

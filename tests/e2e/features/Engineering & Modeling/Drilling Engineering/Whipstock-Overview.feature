@@ -13,8 +13,8 @@ Feature: Whipstock Overview file management
     And the user expands the Whipstock Overview panel
 
   @whipstock-overview
-  Scenario: Delete an existing Whipstock Overview file
-    Then the user deletes an existing Whipstock Overview file
+  Scenario: Delete all existing Whipstock Overview files
+    Then the user deletes all existing Whipstock Overview files
 
   @whipstock-overview
   Scenario: Upload a file to the Whipstock Overview panel

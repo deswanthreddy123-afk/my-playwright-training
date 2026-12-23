@@ -9,8 +9,8 @@ Feature: Targets Sizing file management
     And the user expands the Targets Sizing panel
 
   @targets-sizing
-  Scenario: Delete an existing file from Targets Sizing
-    Then the user deletes an existing file from Targets Sizing
+  Scenario: Delete all existing files from Targets Sizing
+    Then the user deletes all existing files from Targets Sizing
 
   @targets-sizing
   Scenario: Upload a file from the Targets Sizing panel

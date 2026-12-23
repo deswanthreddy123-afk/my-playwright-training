@@ -13,11 +13,10 @@ Given('the user expands the "Radiation Compliance" SDL section panel', async ({ 
 });
 
 Then(
-  'the user deletes an existing file in the "Radiation Compliance" SDL section',
+  'the user deletes all existing files in the "Radiation Compliance" SDL section',
   async ({ sdlFilesPage }) => {
     const panel = sdlFilesPage.section(SECTION);
-    await panel.ensureFile();
-    await panel.deleteFile();
+    await panel.deleteAllFiles();
   },
 );
 

@@ -35,6 +35,9 @@ Feature: Anti-Collision Overview questionnaire
       | Offset Survey Status                          | Partial Survey List with Good IPMs |
       | PTD Level                                     | Level 3                           |
       | Does Tech reviewer escalate to One Level Up?   | Yes                               |
+      | Situation                                     | TEST SITUATION                    |
+      | Risk                                          | TEST RISK                         |
+      | Mitigation                                    | TEST MITIGATION                   |
       | Comments                                      |                                   |
     And the user clicks Add in the Add Well form
     Then the Anti-Collision summary should show the added well with all supplied values

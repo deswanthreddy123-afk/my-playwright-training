@@ -56,10 +56,9 @@ Then('the saved text is shown in the Meeting Notes editor', async ({ meetingNote
 });
 
 Then(
-  'the user deletes an existing file in the Meeting Notes panel',
+  'the user deletes all existing files in the Meeting Notes panel',
   async ({ meetingNotesPage }) => {
-    await meetingNotesPage.ensureFile();
-    await meetingNotesPage.deleteFile();
+    await meetingNotesPage.deleteAllFiles();
   },
 );
 

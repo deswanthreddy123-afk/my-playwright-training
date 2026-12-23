@@ -9,8 +9,8 @@ Feature: Directional Plot file management
     And the user expands the Directional Plot panel
 
   @directional-plot
-  Scenario: Delete an existing Directional Plot file
-    Then the user deletes an existing Directional Plot file
+  Scenario: Delete all existing Directional Plot files
+    Then the user deletes all existing Directional Plot files
 
   @directional-plot
   Scenario: Upload a file to the Directional Plot panel

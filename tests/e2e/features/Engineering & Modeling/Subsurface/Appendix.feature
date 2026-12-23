@@ -12,8 +12,8 @@ Feature: Subsurface Appendix file management
     And the user expands the Subsurface Appendix panel
 
   @subsurface-appendix
-  Scenario: Delete an existing Appendix file
-    Then the user deletes an existing Subsurface Appendix file
+  Scenario: Delete all existing Appendix files
+    Then the user deletes all existing Subsurface Appendix files
 
   @subsurface-appendix
   Scenario: Upload a file to the Appendix panel

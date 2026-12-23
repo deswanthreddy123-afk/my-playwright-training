@@ -20,6 +20,10 @@ export class FileRepositoryPage extends TrajectoryFilePanelPage {
     });
   }
 
+  protected get allFileRows(): Locator {
+    return this.panel.locator('tbody tr').filter({ hasNot: this.page.locator('td[colspan]') });
+  }
+
   // The table has no "Completed" status; a row means the file was saved.
   protected async expectFileReady(name = 'Testing.jpg'): Promise<void> {
     await expect(this.fileRow(name)).toHaveCount(1, { timeout: 30000 });

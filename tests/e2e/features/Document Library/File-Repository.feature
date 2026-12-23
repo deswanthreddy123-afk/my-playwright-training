@@ -3,16 +3,15 @@ Feature: Document Library File Repository file management
   # Well: Deswanth Well / Deswanth Wellbore / Deswanth Design
   # Navigation: Document Library > File Repository section
   # Upload file: testdata/Testing.jpg
-  # The existing files in the table, the Select menu's Replace Document, Mark Verified and
-  # Reject, and Mark as Completed are not touched.
+  # The delete-all scenario removes existing files. Replace Document and Mark as Completed are not touched.
 
   Background:
     Given the user opens the Document Library File Repository
     And the user expands the File Repository panel
 
   @file-repository
-  Scenario: Delete an existing File Repository file
-    Then the user deletes an existing file in the File Repository
+  Scenario: Delete all existing File Repository files
+    Then the user deletes all existing files in the File Repository
 
   @file-repository
   Scenario: Upload a file to the File Repository panel
