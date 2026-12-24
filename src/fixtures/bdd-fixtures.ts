@@ -48,6 +48,7 @@ import { WellObjectivesAndKpisPage } from '../pages/Planned Operations/well-obje
 import { WellPrognosisAndSeismicTrajectoryPage } from '../pages/Planned Operations/well-prognosis-and-seismic-trajectory.page';
 import { LogisticsPage } from '../pages/Planned Operations/logistics.page';
 import { TimeVsDepthPage } from '../pages/Planned Operations/time-vs-depth.page';
+import { BhaBuilderPage } from '../pages/Engineering & Modeling/BHA/BHA Builder/Hole-Sections.page';
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -101,6 +102,7 @@ type Fixtures = {
   wellPrognosisAndSeismicTrajectoryPage: WellPrognosisAndSeismicTrajectoryPage;
   logisticsPage: LogisticsPage;
   timeVsDepthPage: TimeVsDepthPage;
+  bhaBuilderPage: BhaBuilderPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -248,6 +250,9 @@ export const test = base.extend<Fixtures>({
   },
   timeVsDepthPage: async ({ page }, use) => {
     await use(new TimeVsDepthPage(page));
+  },
+  bhaBuilderPage: async ({ page }, use) => {
+    await use(new BhaBuilderPage(page));
   },
   surveyingProgramPage: async ({ page }, use) => {
     await use(new SurveyingProgramPage(page));
